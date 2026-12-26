@@ -1,0 +1,2605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>连读口语通 · 180条日常英语连读</title>
+  <style>
+    /* ================= 基础重置与设计变量 ================= */
+    :root {
+      --bg-outer: #e6ebf1;
+      --bg-app: #f5f6fa;
+      --bg-card: #ffffff;
+      --text-main: #1f2937;
+      --text-sub: #4b5563;
+      --text-muted: #9ca3af;
+      --border-light: #edf0f5;
+      --primary: #07c160;
+      --primary-dark: #06ad56;
+      --primary-soft: #e8f8ef;
+      --accent-indigo: #4f46e5;
+      --accent-indigo-soft: #eef2ff;
+      --accent-orange: #f97316;
+      --accent-orange-soft: #fff7ed;
+      --accent-amber: #b45309;
+      --accent-amber-bg: #fffbeb;
+      --accent-amber-border: #fde68a;
+      --danger: #ef4444;
+      --danger-soft: #fef2f2;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-shell: 0 0 40px rgba(15, 23, 42, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      line-height: 1.5;
+      overscroll-behavior-y: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    /* ================= 480px 微信小程序视口 ================= */
+    .miniapp-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background-color: var(--bg-app);
+      box-shadow: var(--shadow-shell);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 音标专用清晰字体 */
+    .ipa-font {
+      font-family: "Lucida Sans Unicode", "Segoe UI", "DejaVu Sans", "Noto Sans", "Arial Unicode MS", sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* ================= 顶部导航栏 ================= */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 56px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #07c160, #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(7, 193, 96, 0.25);
+    }
+
+    .brand-icon svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ipa-toggle-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .ipa-toggle-btn.on {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: #bbf7d0;
+    }
+
+    .ipa-toggle-btn.off {
+      background: #f3f4f6;
+      color: var(--text-muted);
+      border-color: #e5e7eb;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-sub);
+      transition: background 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: #f3f4f6;
+      color: var(--text-main);
+    }
+
+    .icon-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* ================= 主内容区 ================= */
+    .app-main {
+      flex: 1;
+      padding: 14px 14px calc(76px + env(safe-area-inset-bottom));
+    }
+
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 通用卡片 */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-light);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .card-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ================= 首页进度条与统计 ================= */
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #eef2f6;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #07c160, #10b981);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 10px 4px;
+      text-align: center;
+    }
+
+    .stat-box.green { background: #ecfdf5; }
+    .stat-box.orange { background: #fff7ed; }
+    .stat-box.indigo { background: #eef2ff; }
+
+    .stat-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .stat-box.green .stat-num { color: var(--primary-dark); }
+    .stat-box.orange .stat-num { color: var(--accent-orange); }
+    .stat-box.indigo .stat-num { color: var(--accent-indigo); }
+
+    .stat-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-top: 3px;
+    }
+
+    /* ================= 首页对称双入口卡片 ================= */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .action-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      padding: 15px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+      min-height: 148px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .action-card:active {
+      transform: scale(0.98);
+    }
+
+    .action-card.learn-card {
+      background: linear-gradient(155deg, #ffffff 45%, #ecfdf5 100%);
+      border-color: #d1fae5;
+    }
+
+    .action-card.review-card {
+      background: linear-gradient(155deg, #ffffff 45%, #fff7ed 100%);
+      border-color: #ffedd5;
+    }
+
+    .action-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .action-card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .action-card-icon svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .learn-card .action-card-icon {
+      background: linear-gradient(135deg, #07c160, #10b981);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(7, 193, 96, 0.25);
+    }
+
+    .review-card .action-card-icon {
+      background: linear-gradient(135deg, #f97316, #fb923c);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(249, 115, 22, 0.25);
+    }
+
+    .due-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
+    }
+
+    .action-card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .action-card-desc {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .action-card-cta {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .learn-card .action-card-cta { color: var(--primary-dark); }
+    .review-card .action-card-cta { color: var(--accent-orange); }
+
+    /* ================= 单次学习个数选择 ================= */
+    .batch-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .batch-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #f3f4f6;
+      color: var(--text-sub);
+      transition: all 0.15s;
+    }
+
+    .batch-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(7, 193, 96, 0.25);
+    }
+
+    .custom-batch-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .custom-batch-input {
+      width: 64px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      text-align: center;
+    }
+
+    .custom-batch-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .custom-batch-ok {
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--text-main);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* ================= 六大连读法则入门卡片 ================= */
+    .guide-toggle-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .guide-chevron {
+      width: 20px;
+      height: 20px;
+      color: var(--text-muted);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .guide-chevron.open {
+      transform: rotate(180deg);
+    }
+
+    .guide-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guide-item {
+      background: #f8fafc;
+      border: 1px solid #eef2f6;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .guide-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .guide-item-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .guide-count-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .guide-meaning {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.55;
+      margin-bottom: 6px;
+    }
+
+    .guide-tip {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-amber);
+      background: var(--accent-amber-bg);
+      border: 1px solid var(--accent-amber-border);
+      padding: 5px 9px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .guide-examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .guide-ex-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-main);
+      transition: all 0.15s;
+    }
+
+    .guide-ex-btn:active {
+      transform: scale(0.96);
+      border-color: var(--primary);
+    }
+
+    .guide-ex-btn svg {
+      width: 13px;
+      height: 13px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* ================= 艾宾浩斯 8 阶段柱状图 ================= */
+    .stage-chart {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 96px;
+      padding-top: 12px;
+    }
+
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .stage-val {
+      font-size: 10px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+
+    .stage-val.has-data { color: var(--primary-dark); }
+
+    .stage-bar {
+      width: 100%;
+      border-radius: 5px 5px 0 0;
+      background: #eef2f6;
+      transition: height 0.4s ease;
+    }
+
+    .stage-bar.has-data {
+      background: linear-gradient(180deg, #10b981, #07c160);
+    }
+
+    .stage-lbl {
+      font-size: 9px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      white-space: nowrap;
+    }
+
+    /* ================= 学习与复习卡片样式 ================= */
+    .speed-pills {
+      display: inline-flex;
+      background: #f3f4f6;
+      padding: 2px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .speed-pill {
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-sub);
+      transition: all 0.15s;
+    }
+
+    .speed-pill.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .cat-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .cat-badge.orange {
+      background: var(--accent-orange-soft);
+      color: var(--accent-orange);
+    }
+
+    .phrase-main {
+      text-align: center;
+      padding: 12px 0 8px;
+    }
+
+    .phrase-text {
+      font-size: 30px;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .phrase-ipa {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-indigo);
+      margin-top: 6px;
+    }
+
+    .cn-hint-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 12px 0;
+    }
+
+    .cn-hint-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 22px;
+      border-radius: 16px;
+      background: var(--accent-amber-bg);
+      border: 2px solid var(--accent-amber-border);
+      color: var(--accent-amber);
+      transition: transform 0.12s;
+    }
+
+    .cn-hint-btn:active {
+      transform: scale(0.96);
+    }
+
+    .cn-hint-text {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .wave-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-amber);
+    }
+
+    .rule-box {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-sub);
+      background: #f8fafc;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .example-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .example-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .example-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .example-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      transition: transform 0.12s;
+    }
+
+    .mini-audio-btn:active { transform: scale(0.95); }
+
+    .mini-audio-btn.slow {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .mini-audio-btn.normal {
+      background: var(--accent-indigo-soft);
+      color: var(--accent-indigo);
+    }
+
+    .example-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .example-en {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .hl-phrase {
+      background: #dcfce7;
+      color: #166534;
+      padding: 1px 5px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+
+    .example-ipa {
+      font-size: 12px;
+      color: var(--accent-indigo);
+      background: #eef2ff;
+      padding: 5px 8px;
+      border-radius: 8px;
+      word-break: break-word;
+      line-height: 1.45;
+    }
+
+    .example-cn {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    /* 底部操作按钮组 */
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 10px;
+    }
+
+    .btn-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(7, 193, 96, 0.25);
+      transition: transform 0.12s;
+    }
+
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 13px 12px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .rate-btn {
+      padding: 10px 6px;
+      border-radius: 14px;
+      text-align: center;
+      transition: transform 0.12s;
+    }
+
+    .rate-btn:active { transform: scale(0.96); }
+
+    .rate-btn.forgot {
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+    }
+
+    .rate-btn.fuzzy {
+      background: var(--accent-amber-bg);
+      border: 1px solid var(--accent-amber-border);
+      color: var(--accent-amber);
+    }
+
+    .rate-btn.fluent {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(7, 193, 96, 0.25);
+    }
+
+    .rate-title { font-size: 14px; font-weight: 800; }
+    .rate-sub { font-size: 10px; opacity: 0.85; margin-top: 2px; }
+
+    /* ================= 词库视图 ================= */
+    .search-box {
+      position: relative;
+    }
+
+    .search-box svg {
+      width: 16px;
+      height: 16px;
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .filter-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .filter-scroll::-webkit-scrollbar { display: none; }
+
+    .filter-chip {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: var(--text-sub);
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status-chips {
+      display: flex;
+      gap: 6px;
+    }
+
+    .status-chip {
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #e5e7eb;
+      color: var(--text-sub);
+    }
+
+    .status-chip.active {
+      background: var(--text-main);
+      color: #ffffff;
+    }
+
+    .lib-item {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lib-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lib-phrase-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lib-phrase {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .lib-cn-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--accent-amber-bg);
+      border: 1px solid var(--accent-amber-border);
+      color: var(--accent-amber);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .status-tag {
+      flex-shrink: 0;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      background: #f3f4f6;
+      color: var(--text-muted);
+    }
+
+    .status-tag.mastered { background: var(--primary-soft); color: var(--primary-dark); }
+    .status-tag.reviewing { background: var(--accent-indigo-soft); color: var(--accent-indigo); }
+
+    /* ================= 声波动画 ================= */
+    @keyframes waveAnim {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+
+    .sound-wave {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .sound-wave span {
+      display: block;
+      width: 2.5px;
+      height: 100%;
+      background: currentColor;
+      border-radius: 99px;
+      transform: scaleY(0.45);
+    }
+
+    .playing .sound-wave span:nth-child(1) { animation: waveAnim 0.6s ease-in-out infinite 0s; }
+    .playing .sound-wave span:nth-child(2) { animation: waveAnim 0.6s ease-in-out infinite 0.15s; }
+    .playing .sound-wave span:nth-child(3) { animation: waveAnim 0.6s ease-in-out infinite 0.3s; }
+
+    /* ================= 底部微信小程序 TabBar ================= */
+    .tab-bar {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      height: calc(60px + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-light);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 40;
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: #8c96a4;
+      position: relative;
+      transition: color 0.15s;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+    }
+
+    .tab-bar svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .tab-label {
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .tab-icon-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tab-badge {
+      position: absolute;
+      top: -5px;
+      right: -10px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #ffffff;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ================= 设置弹窗 Modal ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: #ffffff;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      animation: fadeSlideUp 0.2s ease-out;
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .switch-btn {
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      background: #d1d5db;
+      padding: 2px;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+    }
+
+    .switch-btn.on {
+      background: var(--primary);
+    }
+
+    .switch-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s;
+    }
+
+    .switch-btn.on .switch-dot {
+      transform: translateX(20px);
+    }
+
+    /* ================= 轻提示 Toast ================= */
+    .toast {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: rgba(31, 41, 55, 0.92);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* 空状态卡片 */
+    .empty-card {
+      text-align: center;
+      padding: 32px 20px;
+    }
+
+    .empty-emoji {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="miniapp-shell">
+    <!-- 顶部微信小程序导航栏 -->
+    <header class="top-header">
+      <div class="brand-wrap">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">连读口语通</div>
+          <div class="brand-sub">180条高频连读 · 例句音标 · 记忆曲线</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btnToggleIpaTop" class="ipa-toggle-btn on" onclick="toggleShowIpa()">音标 开</button>
+        <button class="icon-btn" onclick="openSettings()" title="语音与学习设置">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main id="appMain" class="app-main"></main>
+
+    <!-- 底部微信小程序 TabBar (高度60px，图标严格22x22) -->
+    <nav class="tab-bar">
+      <button id="nav-home" class="tab-btn active" onclick="switchTab('home')">
+        <div class="tab-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </div>
+        <span class="tab-label">首页</span>
+      </button>
+
+      <button id="nav-learn" class="tab-btn" onclick="switchTab('learn')">
+        <div class="tab-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </div>
+        <span class="tab-label">新学</span>
+      </button>
+
+      <button id="nav-review" class="tab-btn" onclick="switchTab('review')">
+        <div class="tab-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          <span id="navReviewBadge" class="tab-badge hidden">0</span>
+        </div>
+        <span class="tab-label">复习</span>
+      </button>
+
+      <button id="nav-library" class="tab-btn" onclick="switchTab('library')">
+        <div class="tab-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+        </div>
+        <span class="tab-label">词库</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 设置弹窗 -->
+  <div id="settingsModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeSettings()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="card-title">语音与学习设置</div>
+        <button class="icon-btn" onclick="closeSettings()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div id="settingsMainContent" class="modal-body">
+        <div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px;">全局播报语速 (3档)</div>
+          <div class="btn-row-3">
+            <button id="speedBtn065" class="batch-btn" onclick="setDefaultSpeed(0.65)">🐢 0.65x</button>
+            <button id="speedBtn080" class="batch-btn" onclick="setDefaultSpeed(0.8)">慢速 0.8x</button>
+            <button id="speedBtn100" class="batch-btn" onclick="setDefaultSpeed(1.0)">常速 1.0x</button>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;background:#f8fafc;padding:12px;border-radius:12px;">
+          <div>
+            <div style="font-size:13px;font-weight:700;">显示例句美式音标 (IPA)</div>
+            <div style="font-size:11px;color:#9ca3af;margin-top:2px;">在例句下方展示完整连读音标</div>
+          </div>
+          <button id="settingsIpaSwitch" class="switch-btn on" onclick="toggleShowIpa()">
+            <span class="switch-dot"></span>
+          </button>
+        </div>
+
+        <div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px;">英语发音音色 (优先美音)</div>
+          <select id="voiceSelect" onchange="handleVoiceChange(this.value)" style="width:100%;padding:9px 10px;border-radius:10px;border:1px solid #d1d5db;background:#f9fafb;font-size:12px;color:#1f2937;">
+            <option value="">自动选择最佳美式英语 (en-US)</option>
+          </select>
+          <button onclick="speakText('Did he tell you I am going to go?', appState.defaultSpeed)" style="margin-top:8px;font-size:12px;font-weight:700;color:#07c160;">
+            🔊 试听当前音色与语速
+          </button>
+        </div>
+
+        <div style="padding-top:12px;border-top:1px solid #edf0f5;">
+          <button onclick="showResetConfirm()" style="width:100%;padding:10px;border-radius:12px;background:#fef2f2;color:#dc2626;font-size:12px;font-weight:700;">
+            重置所有学习与记忆曲线进度
+          </button>
+        </div>
+      </div>
+
+      <div id="settingsResetConfirm" class="modal-body hidden">
+        <div style="background:#fef2f2;border:1px solid #fecaca;padding:14px;border-radius:14px;color:#991b1b;font-size:13px;">
+          <div style="font-weight:800;margin-bottom:4px;">确定要清空所有学习记录吗？</div>
+          <div style="font-size:12px;opacity:0.9;">此操作将清空全部 180 条词条的学习状态与艾宾浩斯复习进度，且无法恢复。</div>
+        </div>
+        <div class="btn-row-2" style="grid-template-columns:1fr 1fr;">
+          <button class="btn-secondary" onclick="hideResetConfirm()">取消</button>
+          <button onclick="confirmResetProgress()" style="width:100%;padding:13px;border-radius:14px;background:#dc2626;color:#fff;font-size:13px;font-weight:700;">确认清空</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /*************************************************************************
+     * 1. 六大连读分类原理指南（通俗解释 + 发音秘诀 + 可点击试听示例）
+     *************************************************************************/
+    const CATEGORY_GUIDES = [
+      {
+        name: "H省音",
+        count: 30,
+        meaning: "像 he / him / his / her / have 这些词在句中非重读时，直接把开头的 /h/ 音吞掉不发，让前面词的尾音直接和后面的元音连在一起。",
+        tip: "秘诀：把 h 当空气，前尾音 + 后元音直接拼读。",
+        examples: [
+          { text: "did he", label: "did he → 弟弟 /ˈdɪdi/" },
+          { text: "tell him", label: "tell him → 泰林 /ˈtelɪm/" }
+        ]
+      },
+      {
+        name: "同化变音",
+        count: 30,
+        meaning: "相邻的两个音因为口型来不及切换而“互相融合”，变成一个全新的音。最常见的是 t+y → /tʃ/(吃)、d+y → /dʒ/(知)、s+y → /ʃ/(诗)、z+y → /ʒ/(日)。",
+        tip: "秘诀：遇到 t/d 撞上 you/your，大胆变音成“丘/朱”。",
+        examples: [
+          { text: "did you", label: "did you → 迪朱 /ˈdɪdʒu/" },
+          { text: "don't you", label: "don't you → 东丘 /ˈdoʊntʃu/" }
+        ]
+      },
+      {
+        name: "高频弱读缩读",
+        count: 35,
+        meaning: "日常高频词组在快语速下为了省力，会把中间的虚词（如 to / of / have / a）大幅弱化甚至和前词合并缩成一个连贯短音。",
+        tip: "秘诀：虚词轻而短，整体当成一个“新单词”来念。",
+        examples: [
+          { text: "going to", label: "going to → gonna (嘎纳)" },
+          { text: "kind of", label: "kind of → kinda (开恩达)" }
+        ]
+      },
+      {
+        name: "辅元连读",
+        count: 30,
+        meaning: "最基础的连读！前一个词以辅音音素结尾，后一个词以元音音素开头，把前词尾音“借给”后词做声母，像汉语拼音一样自然拼读。",
+        tip: "秘诀：切分重连，如 check it out 拆成 che-ki-tout。",
+        examples: [
+          { text: "not at all", label: "not at all → 纳泰豆 /ˌnɑːtəˈtɔːl/" },
+          { text: "check it out", label: "check it out → 拆给道" }
+        ]
+      },
+      {
+        name: "T/D闪音与吞音",
+        count: 30,
+        meaning: "包含两种美音核心现象：① 闪音(Flap T/D)：/t/ 或 /d/ 夹在两个元音之间时，舌尖轻弹上颚，发出类似轻快“d”的音（如 water 读“哇德”）；② 吞音/失去爆破：/t/ /d/ /p/ /b/ /k/ /g/ 后紧跟另一个辅音时，只摆口型不送气爆破，短暂停顿后直接读下一个音。",
+        tip: "秘诀：元音夹 T 轻弹变 D；辅音碰辅音，前音憋住不吐气。",
+        examples: [
+          { text: "what time", label: "what time → 哇(停)太姆" },
+          { text: "get it", label: "get it → 给迪特" }
+        ]
+      },
+      {
+        name: "元元滑音连读",
+        count: 25,
+        meaning: "前一个词以元音结尾，后一个词也以元音开头。为了避免两个元音之间生硬断开，嘴型过渡时会自然带出一个轻微的润滑半元音：扁唇元音后加 /j/（类似轻“耶”），圆唇元音后加 /w/（类似轻“哇”）。",
+        tip: "秘诀：两个元音别断气，中间悄悄加个轻 y 或 w 滑过去。",
+        examples: [
+          { text: "go on", label: "go on → 勾汪 /ɡoʊwɑːn/" },
+          { text: "see it", label: "see it → 西一特 /siːjɪt/" }
+        ]
+      }
+    ];
+
+    /*************************************************************************
+     * 2. 完整 180 条高频日常英语连读语料库
+     * 格式: [0:phrase, 1:ipa, 2:cn, 3:category, 4:rule, 5:example, 6:exampleIpa, 7:exampleCn]
+     *************************************************************************/
+    const RAW_PHRASES = [
+      // ==================== 1. H省音 (30条) ====================
+      ["did he", "/ˈdɪdi/", "弟弟", "H省音", "h击穿不发音，d与i直接连读", "Did he tell you about it?", "/ˈdɪdi ˈtel juː əˈbaʊt ɪt/", "他告诉你这件事了吗？"],
+      ["tell him", "/ˈtelɪm/", "泰林", "H省音", "him的h不发音，l连im", "Please tell him I'm on my way.", "/pliːz ˈtelɪm aɪm ɑːn maɪ weɪ/", "请告诉他我正在路上了。"],
+      ["give her", "/ˈɡɪvər/", "给沃", "H省音", "her的h省略，v连er", "Give her a big hand, everyone!", "/ˈɡɪvər ə bɪɡ hænd ˈevriwʌn/", "大家给她热烈的掌声！"],
+      ["ask him", "/ˈæskɪm/", "阿斯金", "H省音", "him的h省略，k连im", "Why don't you ask him yourself?", "/waɪ ˈdoʊntʃuː ˈæskɪm jʊrˈself/", "你为什么不亲自问他呢？"],
+      ["let her", "/ˈledər/", "莱德", "H省音", "h省略，t闪音浊化连er", "Let her know when you arrive.", "/ˈledər noʊ wen juː əˈraɪv/", "你到了之后通知她一声。"],
+      ["does he", "/ˈdʌzi/", "达兹", "H省音", "h省略，s浊化为/z/与i连读", "Does he live around here?", "/ˈdʌzi lɪv əˈraʊnd hɪr/", "他住在这附近吗？"],
+      ["is he", "/ˈɪzi/", "伊兹", "H省音", "h省略，is尾音/z/连i", "Is he your new coworker?", "/ˈɪzi jʊr nuː ˈkoʊwɜːrkər/", "他是你的新同事吗？"],
+      ["was he", "/ˈwʌzi/", "沃兹", "H省音", "h省略，was尾音/z/连i", "Was he tired after the trip?", "/ˈwʌzi ˈtaɪərd ˈæftər ðə trɪp/", "旅行结束后他累吗？"],
+      ["has he", "/ˈhæzi/", "哈兹", "H省音", "h省略，has尾音/z/连i", "Has he finished his lunch yet?", "/ˈhæzi ˈfɪnɪʃt ɪz lʌntʃ jet/", "他吃完午饭了吗？"],
+      ["had he", "/ˈhædi/", "哈弟", "H省音", "h省略，d与i连读", "Had he left before you arrived?", "/ˈhædi left bɪˈfɔːr juː əˈraɪvd/", "在你到达之前他已经离开了吗？"],
+      ["would he", "/ˈwʊdi/", "乌弟", "H省音", "h省略，d与i连读成di", "Would he mind if I sit here?", "/ˈwʊdi maɪnd ɪf aɪ sɪt hɪr/", "如果我坐这儿他会介意吗？"],
+      ["could he", "/ˈkʊdi/", "库弟", "H省音", "h省略，d与i直接连读", "Could he fix the car today?", "/ˈkʊdi fɪks ðə kɑːr təˈdeɪ/", "他今天能修好那辆车吗？"],
+      ["should he", "/ˈʃʊdi/", "舒弟", "H省音", "h省略，d与i连读", "Should he call her back now?", "/ˈʃʊdi ˈkɔːlər bæk naʊ/", "他现在应该给她回电话吗？"],
+      ["will he", "/ˈwɪli/", "威力", "H省音", "h省略，l与i顺滑连读", "Will he come to the meeting?", "/ˈwɪli kʌm tə ðə ˈmiːtɪŋ/", "他会来参加会议吗？"],
+      ["can he", "/ˈkæni/", "坎尼", "H省音", "h省略，n与i直接连读", "Can he speak any Chinese?", "/ˈkæni spiːk ˈeni ˌtʃaɪˈniːz/", "他会说一点中文吗？"],
+      ["saw him", "/ˈsɔːɪm/", "索姆", "H省音", "him的h省略，元音自然滑向im", "I saw him at the coffee shop.", "/aɪ ˈsɔːɪm æt ðə ˈkɔːfi ʃɑːp/", "我在咖啡店看到他了。"],
+      ["call her", "/ˈkɔːlər/", "考勒", "H省音", "her的h省略，l连er", "I forgot to call her yesterday.", "/aɪ fərˈɡɑːt tə ˈkɔːlər ˈjestərdeɪ/", "我昨天忘了给她打电话。"],
+      ["meet him", "/ˈmiːdɪm/", "米亭", "H省音", "h省略，t闪音浊化连im", "Where did you meet him first?", "/wer ˈdɪdʒuː ˈmiːdɪm fɜːrst/", "你最初是在哪儿认识他的？"],
+      ["help her", "/ˈhelpər/", "海尔泼", "H省音", "her的h省略，p连er", "Let's help her carry the bags.", "/lets ˈhelpər ˈkæri ðə bæɡz/", "我们帮她拎一下袋子吧。"],
+      ["love him", "/ˈlʌvɪm/", "拉文", "H省音", "him的h省略，v连im", "All the kids love him so much.", "/ɔːl ðə kɪdz ˈlʌvɪm soʊ mʌtʃ/", "所有的孩子都非常喜欢他。"],
+      ["know her", "/ˈnoʊwər/", "诺沃", "H省音", "her的h省略，元音o滑向er", "Do you know her phone number?", "/duː juː ˈnoʊwər foʊn ˈnʌmbər/", "你知道她的电话号码吗？"],
+      ["find him", "/ˈfaɪndɪm/", "范丁", "H省音", "him的h省略，d连im", "We couldn't find him anywhere.", "/wiː ˈkʊdənt ˈfaɪndɪm ˈeniwer/", "我们到处都找不到他。"],
+      ["leave her", "/ˈliːvər/", "里沃", "H省音", "her的h省略，v连er", "Just leave her a quick message.", "/dʒʌst ˈliːvər ə kwɪk ˈmesɪdʒ/", "给她留条简短的消息吧。"],
+      ["watch him", "/ˈwɑːtʃɪm/", "瓦亲", "H省音", "him的h省略，ch连im", "Watch him play the piano!", "/ˈwɑːtʃɪm pleɪ ðə piˈænoʊ/", "看他弹钢琴！"],
+      ["stop her", "/ˈstɑːpər/", "斯塔泼", "H省音", "her的h省略，p连er", "Nobody could stop her from going.", "/ˈnoʊbɑːdi kʊd ˈstɑːpər frəm ˈɡoʊɪŋ/", "没人能阻止她去。"],
+      ["heard him", "/ˈhɜːrdɪm/", "赫丁", "H省音", "him的h省略，d连im", "I heard him singing in the shower.", "/aɪ ˈhɜːrdɪm ˈsɪŋɪŋ ɪn ðə ˈʃaʊər/", "我听到他在淋浴时唱歌。"],
+      ["told her", "/ˈtoʊldər/", "偷德", "H省音", "her的h省略，d连er", "I already told her the good news.", "/aɪ ɔːlˈredi ˈtoʊldər ðə ɡʊd nuːz/", "我已经把这个好消息告诉她了。"],
+      ["show him", "/ˈʃoʊwɪm/", "秀姆", "H省音", "him的h省略，o滑向im", "Show him how to use this app.", "/ˈʃoʊwɪm haʊ tə juːz ðɪs æp/", "教教他怎么用这个软件。"],
+      ["bring her", "/ˈbrɪŋər/", "布林格", "H省音", "her的h省略，ng连er", "Bring her a glass of warm water.", "/ˈbrɪŋər ə ɡlæs əv wɔːrm ˈwɔːdər/", "给她端杯温水来。"],
+      ["send him", "/ˈsendɪm/", "森丁", "H省音", "him的h省略，d连im", "I'll send him the file tonight.", "/aɪl ˈsendɪm ðə faɪl təˈnaɪt/", "我今晚把文件发给他。"],
+
+      // ==================== 2. 同化变音 (30条) ====================
+      ["did you", "/ˈdɪdʒu/", "迪朱", "同化变音", "d + y 同化为 /dʒ/", "Did you sleep well last night?", "/ˈdɪdʒu sliːp wel læst naɪt/", "你昨晚睡得好吗？"],
+      ["don't you", "/ˈdoʊntʃu/", "东丘", "同化变音", "t + y 同化为 /tʃ/", "Don't you think it's too late?", "/ˈdoʊntʃu θɪŋk ɪts tuː leɪt/", "你不觉得现在太晚了吗？"],
+      ["won't you", "/ˈwoʊntʃu/", "翁丘", "同化变音", "t + y 同化为 /tʃ/", "Won't you stay for a bit?", "/ˈwoʊntʃu steɪ fər ə bɪt/", "你不留下来待一会儿吗？"],
+      ["can't you", "/ˈkæntʃu/", "坎丘", "同化变音", "t + y 同化为 /tʃ/", "Can't you hear the phone ringing?", "/ˈkæntʃu hɪr ðə foʊn ˈrɪŋɪŋ/", "你没听到电话在响吗？"],
+      ["would you", "/ˈwʊdʒu/", "乌朱", "同化变音", "d + y 同化为 /dʒ/", "Would you like some more tea?", "/ˈwʊdʒu laɪk səm mɔːr tiː/", "你想再来点茶吗？"],
+      ["could you", "/ˈkʊdʒu/", "库朱", "同化变音", "d + y 同化为 /dʒ/", "Could you open the window please?", "/ˈkʊdʒu ˈoʊpən ðə ˈwɪndoʊ pliːz/", "能麻烦把窗户打开吗？"],
+      ["should you", "/ˈʃʊdʒu/", "舒朱", "同化变音", "d + y 同化为 /dʒ/", "Should you need help, call me.", "/ˈʃʊdʒu niːd help kɔːl miː/", "如果你需要帮忙，给我打电话。"],
+      ["what you", "/ˈwʌtʃu/", "哇丘", "同化变音", "t + y 同化为 /tʃ/", "Tell me what you really think.", "/tel miː ˈwʌtʃu ˈrɪəli θɪŋk/", "告诉我你真实的想法。"],
+      ["bet you", "/ˈbetʃə/", "百丘", "同化变音", "t + y 同化为 /tʃ/，缩读betcha", "I bet you ten bucks he wins.", "/aɪ ˈbetʃə ten bʌks hiː wɪnz/", "我跟你赌十块钱他会赢。"],
+      ["got you", "/ˈɡɑːtʃə/", "嘎丘", "同化变音", "t + y 同化为 /tʃ/，常作gotcha", "Got you! I'll handle it today.", "/ˈɡɑːtʃə aɪl ˈhændəl ɪt təˈdeɪ/", "明白了！我今天会处理好的。"],
+      ["meet you", "/ˈmiːtʃu/", "米丘", "同化变音", "t + y 同化为 /tʃ/", "It's really nice to meet you.", "/ɪts ˈrɪəli naɪs tə ˈmiːtʃu/", "很高兴认识你。"],
+      ["hit you", "/ˈhɪtʃu/", "黑丘", "同化变音", "t + y 同化为 /tʃ/", "Watch out, that ball might hit you!", "/wɑːtʃ aʊt ðæt bɔːl maɪt ˈhɪtʃu/", "小心，那个球可能会砸到你！"],
+      ["miss you", "/ˈmɪʃu/", "米休", "同化变音", "s + y 同化为 /ʃ/", "I miss you guys so much!", "/aɪ ˈmɪʃu ɡaɪz soʊ mʌtʃ/", "我太想你们大家了！"],
+      ["bless you", "/ˈbleʃu/", "布莱休", "同化变音", "s + y 同化为 /ʃ/", "Bless you! Do you need a tissue?", "/ˈbleʃu duː juː niːd ə ˈtɪʃuː/", "保佑你！你需要纸巾吗？"],
+      ["kiss you", "/ˈkɪʃu/", "给休", "同化变音", "s + y 同化为 /ʃ/", "Come here, let me kiss you goodbye.", "/kʌm hɪr ˈlemi ˈkɪʃu ɡʊdˈbaɪ/", "过来，让我吻别一下。"],
+      ["as you", "/ˈæʒu/", "阿久", "同化变音", "z + y 同化为 /ʒ/", "Do it just as you like.", "/ˈduːwɪt dʒʌst ˈæʒu laɪk/", "就照你喜欢的方式去做吧。"],
+      ["because you", "/bɪˈkɔːʒu/", "比考久", "同化变音", "z + y 同化为 /ʒ/", "I'm here because you invited me.", "/aɪm hɪr bɪˈkɔːʒu ɪnˈvaɪdɪd miː/", "我来这儿是因为你邀请了我。"],
+      ["let you", "/ˈletʃu/", "莱丘", "同化变音", "t + y 同化为 /tʃ/", "I'll let you know as soon as I can.", "/aɪl ˈletʃu noʊ æz suːn æz aɪ kæn/", "我会尽快通知你的。"],
+      ["get your", "/ˈɡetʃər/", "盖丘", "同化变音", "t + y 同化为 /tʃ/，your弱读", "Did you get your tickets yet?", "/ˈdɪdʒu ˈɡetʃər ˈtɪkɪts jet/", "你拿到票了吗？"],
+      ["did your", "/ˈdɪdʒər/", "迪朱尔", "同化变音", "d + y 同化为 /dʒ/，your弱读", "Did your package arrive today?", "/ˈdɪdʒər ˈpækɪdʒ əˈraɪv təˈdeɪ/", "你的包裹今天到了吗？"],
+      ["told you", "/ˈtoʊldʒu/", "偷朱", "同化变音", "d + y 同化为 /dʒ/", "I told you it would be fun!", "/aɪ ˈtoʊldʒu ɪt wʊd biː fʌn/", "我早告诉过你会很好玩的！"],
+      ["need you", "/ˈniːdʒu/", "尼朱", "同化变音", "d + y 同化为 /dʒ/", "I really need you right now.", "/aɪ ˈrɪəli ˈniːdʒu raɪt naʊ/", "我现在真的很需要你。"],
+      ["find you", "/ˈfaɪndʒu/", "范朱", "同化变音", "d + y 同化为 /dʒ/", "I'll find you near the exit.", "/aɪl ˈfaɪndʒu nɪr ði ˈeksɪt/", "我会在出口附近找你。"],
+      ["remind you", "/rɪˈmaɪndʒu/", "瑞麦朱", "同化变音", "d + y 同化为 /dʒ/", "Let me remind you about Friday.", "/ˈlemi rɪˈmaɪndʒu əˈbaʊt ˈfraɪdeɪ/", "让我提醒你一下周五的事。"],
+      ["around you", "/əˈraʊndʒu/", "阿绕朱", "同化变音", "d + y 同化为 /dʒ/", "Look around you, it's beautiful.", "/lʊk əˈraʊndʒu ɪts ˈbjuːdəfəl/", "看看你周围，真美啊。"],
+      ["behind you", "/bɪˈhaɪndʒu/", "比海朱", "同化变音", "d + y 同化为 /dʒ/", "Watch out, there's a bike behind you.", "/wɑːtʃ aʊt ðerz ə baɪk bɪˈhaɪndʒu/", "小心，你后面有辆自行车。"],
+      ["glad you", "/ˈɡlædʒu/", "格拉朱", "同化变音", "d + y 同化为 /dʒ/", "I'm so glad you could make it.", "/aɪm soʊ ˈɡlædʒu kʊd ˈmeɪkɪt/", "真高兴你能抽空过来。"],
+      ["had you", "/ˈhædʒu/", "哈朱", "同化变音", "d + y 同化为 /dʒ/", "Had you met him before today?", "/ˈhædʒu ˈmedɪm bɪˈfɔːr təˈdeɪ/", "今天之前你见过他吗？"],
+      ["this year", "/ðɪˈʃɪr/", "迪斯耶", "同化变音", "s + y 同化为 /ʃ/", "Things are going great this year.", "/θɪŋz ər ˈɡoʊɪŋ ɡreɪt ðɪˈʃɪr/", "今年一切都进展得很顺利。"],
+      ["last year", "/læsˈtʃɪr/", "拉斯耶", "同化变音", "t + y 同化为 /tʃ/", "We went to Japan last year.", "/wiː went tə dʒəˈpæn læsˈtʃɪr/", "我们去年去了日本。"],
+
+      // ==================== 3. 高频弱读缩读 (35条) ====================
+      ["going to", "/ˈɡʌnə/", "嘎纳/gonna", "高频弱读缩读", "口语高频缩读为 gonna", "I'm going to grab some coffee.", "/aɪm ˈɡʌnə ɡræb səm ˈkɔːfi/", "我打算去买杯咖啡。"],
+      ["want to", "/ˈwɑːnə/", "哇纳/wanna", "高频弱读缩读", "口语高频缩读为 wanna", "Do you want to watch a movie?", "/dʒə ˈwɑːnə wɑːtʃ ə ˈmuːvi/", "你想看场电影吗？"],
+      ["got to", "/ˈɡɑːdə/", "嘎达/gotta", "高频弱读缩读", "缩读为 gotta，意为必须/得", "I've got to run, see you soon!", "/aɪv ˈɡɑːdə rʌn siː juː suːn/", "我得赶紧走了，回头见！"],
+      ["have to", "/ˈhæftə/", "哈夫塔", "高频弱读缩读", "v清化为f，to弱读为/tə/", "I have to finish this tonight.", "/aɪ ˈhæftə ˈfɪnɪʃ ðɪs təˈnaɪt/", "我今晚必须完成这个。"],
+      ["has to", "/ˈhæstə/", "哈斯塔", "高频弱读缩读", "s清化，to弱读为/tə/", "He has to wake up early.", "/hiː ˈhæstə ˈweɪkʌp ˈɜːrli/", "他必须早起。"],
+      ["used to", "/ˈjuːstə/", "尤斯塔", "高频弱读缩读", "d省略，s清化连读 to", "I used to play basketball.", "/aɪ ˈjuːstə pleɪ ˈbæskɪtbɔːl/", "我以前经常打篮球。"],
+      ["ought to", "/ˈɔːdə/", "奥达", "高频弱读缩读", "双t合并浊化，缩读 oughta", "You ought to get some sleep.", "/juː ˈɔːdə ɡet səm sliːp/", "你应该去睡一会儿了。"],
+      ["supposed to", "/səˈpoʊstə/", "斯波斯塔", "高频弱读缩读", "d省略，s清化连读 to", "What are we supposed to do?", "/wʌt ər wiː səˈpoʊstə duː/", "我们现在应该怎么办？"],
+      ["trying to", "/ˈtraɪnə/", "揣纳/tryna", "高频弱读缩读", "美式口语高频缩读 tryna", "I'm just trying to help you.", "/aɪm dʒʌst ˈtraɪnə help juː/", "我只是想帮你而已。"],
+      ["kind of", "/ˈkaɪndə/", "开恩达/kinda", "高频弱读缩读", "of弱读为/ə/，缩读 kinda", "I'm kind of sleepy right now.", "/aɪm ˈkaɪndə ˈsliːpi raɪt naʊ/", "我现在感觉有点困。"],
+      ["sort of", "/ˈsɔːrdə/", "索达/sorta", "高频弱读缩读", "of弱读为/ə/，缩读 sorta", "It's sort of hard to explain.", "/ɪts ˈsɔːrdə hɑːrd tuː ɪkˈspleɪn/", "这有点难以解释。"],
+      ["lot of", "/ˈlɑːdə/", "拉达/lotta", "高频弱读缩读", "t浊化，of弱读，缩读 lotta", "That takes a lot of patience.", "/ðæt teɪks ə ˈlɑːdə ˈpeɪʃəns/", "那需要很大的耐心。"],
+      ["out of", "/ˈaʊdə/", "奥达/outta", "高频弱读缩读", "t浊化，of弱读，缩读 outta", "We are out of milk again.", "/wiː ər ˈaʊdə mɪlk əˈɡen/", "我们的牛奶又喝光了。"],
+      ["cup of", "/ˈkʌpə/", "卡帕", "高频弱读缩读", "of弱读为/ə/，p连a", "I need a cup of hot coffee.", "/aɪ niːd ə ˈkʌpə hɑːt ˈkɔːfi/", "我需要一杯热咖啡。"],
+      ["piece of", "/ˈpiːsə/", "皮萨", "高频弱读缩读", "of弱读为/ə/，s连a", "It's a piece of cake for you.", "/ɪts ə ˈpiːsə keɪk fər juː/", "这对你来说简直小菜一碟。"],
+      ["couple of", "/ˈkʌpələ/", "卡泼拉", "高频弱读缩读", "of弱读为/ə/，l连a", "I'll be back in a couple of days.", "/aɪl biː bæk ɪn ə ˈkʌpələ deɪz/", "我过两天就回来。"],
+      ["bunch of", "/ˈbʌntʃə/", "班恰", "高频弱读缩读", "of弱读为/ə/，ch连a", "I have a bunch of emails to send.", "/aɪ hæv ə ˈbʌntʃə ˈiːmeɪlz tə send/", "我有一大堆邮件要发。"],
+      ["front of", "/ˈfrʌndə/", "弗兰达", "高频弱读缩读", "t浊化省略，of弱读为/ə/", "Don't park in front of the gate.", "/doʊnt pɑːrk ɪn ˈfrʌndə ðə ɡeɪt/", "别把车停在大门口。"],
+      ["because of", "/bɪˈkɔːzə/", "比考扎", "高频弱读缩读", "of弱读为/ə/，z连a", "We stayed home because of rain.", "/wiː steɪd hoʊm bɪˈkɔːzə reɪn/", "因为下雨我们待在家里。"],
+      ["instead of", "/ɪnˈstedə/", "因斯泰达", "高频弱读缩读", "of弱读为/ə/，d连a", "Let's walk instead of driving.", "/lets wɔːk ɪnˈstedə ˈdraɪvɪŋ/", "咱们走路去吧，别开车了。"],
+      ["give me", "/ˈɡɪmi/", "给米/gimme", "高频弱读缩读", "v被m同化省略，缩读 gimme", "Give me five minutes to get ready.", "/ˈɡɪmi faɪv ˈmɪnɪts tə ɡet ˈredi/", "给我五分钟准备一下。"],
+      ["let me", "/ˈlemi/", "莱米/lemme", "高频弱读缩读", "t被m同化省略，缩读 lemme", "Let me check my schedule first.", "/ˈlemi tʃek maɪ ˈskedʒuːl fɜːrst/", "让我先查一下我的日程表。"],
+      ["come on", "/kəˈmɑːn/", "卡忙", "高频弱读缩读", "come弱化，m与on直接连读", "Come on, don't give up now!", "/kəˈmɑːn doʊnt ɡɪv ʌp naʊ/", "加油啊，现在别放弃！"],
+      ["don't know", "/dəˈnoʊ/", "达诺/dunno", "高频弱读缩读", "高频极速缩读为 dunno", "I don't know where my keys are.", "/aɪ dəˈnoʊ wer maɪ kiːz ɑːr/", "我不知道我的钥匙在哪儿。"],
+      ["should have", "/ˈʃʊdə/", "舒达/shoulda", "高频弱读缩读", "have弱读为/ə/，缩读 shoulda", "I should have brought a coat.", "/aɪ ˈʃʊdə brɔːt ə koʊt/", "我真应该带件外套的。"],
+      ["would have", "/ˈwʊdə/", "乌达/woulda", "高频弱读缩读", "have弱读为/ə/，缩读 woulda", "I would have gone with you.", "/aɪ ˈwʊdə ɡɔːn wɪð juː/", "我本来会和你一起去的。"],
+      ["could have", "/ˈkʊdə/", "库达/coulda", "高频弱读缩读", "have弱读为/ə/，缩读 coulda", "You could have called me earlier.", "/juː ˈkʊdə kɔːld miː ˈɜːrliər/", "你本来可以早点给我打电话的。"],
+      ["must have", "/ˈmʌstə/", "马斯达", "高频弱读缩读", "have弱读为/ə/，连读 musta", "You must have been exhausted.", "/juː ˈmʌstə bɪn ɪɡˈzɔːstɪd/", "你当时一定累坏了。"],
+      ["might have", "/ˈmaɪdə/", "迈达", "高频弱读缩读", "t浊化，have弱读为/ə/", "She might have missed the bus.", "/ʃiː ˈmaɪdə mɪst ðə bʌs/", "她可能错过公交车了。"],
+      ["what are you", "/ˈwʌtʃə/", "哇恰", "高频弱读缩读", "高频缩读为 whatcha", "What are you up to tonight?", "/ˈwʌtʃə ʌp tuː təˈnaɪt/", "你今晚打算干什么？"],
+      ["what do you", "/ˈwʌdəjə/", "哇达亚", "高频弱读缩读", "高频缩读为 whaddaya", "What do you want for dinner?", "/ˈwʌdəjə wɑːnt fər ˈdɪnər/", "你晚饭想吃点什么？"],
+      ["how do you", "/ˈhaʊdəjə/", "豪达亚", "高频弱读缩读", "do you连环弱读为dəjə", "How do you spell your last name?", "/ˈhaʊdəjə spel jʊr læst neɪm/", "你的姓氏怎么拼？"],
+      ["where do you", "/ˈwerdəjə/", "维尔达亚", "高频弱读缩读", "do you弱读连在where后", "Where do you usually work out?", "/ˈwerdəjə ˈjuːʒuəli wɜːrk aʊt/", "你平时都在哪儿锻炼？"],
+      ["why don't you", "/ˈwaɪdoʊntʃə/", "怀东恰", "高频弱读缩读", "don't you同化弱读连读", "Why don't you take a short break?", "/ˈwaɪdoʊntʃə teɪk ə ʃɔːrt breɪk/", "你为什么不稍微休息一下呢？"],
+      ["I am going to", "/aɪmˈɡʌnə/", "阿姆嘎纳", "高频弱读缩读", "口语极速缩读为 I'mma / I'm gonna", "I am going to call it a day.", "/aɪmˈɡʌnə kɔːl ɪt ə deɪ/", "我今天打算就干到这儿了。"],
+
+      // ==================== 4. 辅元连读 (30条) ====================
+      ["check it out", "/ˈtʃekɪˌdaʊt/", "拆给道", "辅元连读", "k连i，t浊化连out", "Hey, check it out! It's snowing.", "/heɪ ˈtʃekɪˌdaʊt ɪts ˈsnoʊɪŋ/", "嘿，快看！下雪了。"],
+      ["not at all", "/ˌnɑːtəˈtɔːl/", "纳泰豆", "辅元连读", "前t轻连at，后t连all", "Thanks a lot! Not at all.", "/θæŋks ə lɑːt ˌnɑːtəˈtɔːl/", "非常感谢！一点也不客气。"],
+      ["pick it up", "/ˈpɪkɪˌdʌp/", "皮给达", "辅元连读", "k连i，t浊化连up", "Can you pick it up for me?", "/kən juː ˈpɪkɪˌdʌp fər miː/", "你能帮我把它捡起来吗？"],
+      ["turn it off", "/ˈtɜːrnɪˌdɔːf/", "特尼道夫", "辅元连读", "n连i，t浊化连off", "Remember to turn it off later.", "/rɪˈmembər tə ˈtɜːrnɪˌdɔːf ˈleɪdər/", "记得一会儿把它关掉。"],
+      ["turn it on", "/ˈtɜːrnɪˌdɑːn/", "特尼当", "辅元连读", "n连i，t浊化连on", "It's dark, please turn it on.", "/ɪts dɑːrk pliːz ˈtɜːrnɪˌdɑːn/", "太暗了，请把它打开。"],
+      ["put it on", "/ˈpʊdɪˌdɑːn/", "普地当", "辅元连读", "两个t均闪音轻d连读", "Here is your coat, put it on.", "/hɪr ɪz jʊr koʊt ˈpʊdɪˌdɑːn/", "这是你的外套，穿上吧。"],
+      ["take it easy", "/ˈteɪkɪˌdiːzi/", "泰给地兹", "辅元连读", "k连i，t浊化连easy", "Take it easy, there's no rush.", "/ˈteɪkɪˌdiːzi ðerz noʊ rʌʃ/", "放轻松，不用着急。"],
+      ["look at it", "/ˈlʊkædɪt/", "鲁凯迪特", "辅元连读", "k连at，t浊化连it", "Come here and look at it closely.", "/kʌm hɪr ən ˈlʊkædɪt ˈkloʊsli/", "过来仔细看看这个。"],
+      ["work it out", "/ˈwɜːrkɪˌdaʊt/", "沃给道", "辅元连读", "k连i，t浊化连out", "I'm sure you two can work it out.", "/aɪm ʃʊr juː tuː kən ˈwɜːrkɪˌdaʊt/", "我相信你们俩能解决好的。"],
+      ["figure it out", "/ˈfɪɡjərɪˌdaʊt/", "飞格瑞道", "辅元连读", "r连i，t浊化连out", "Don't worry, we'll figure it out.", "/doʊnt ˈwɜːri wiːl ˈfɪɡjərɪˌdaʊt/", "别担心，我们会想出办法的。"],
+      ["hold on", "/ˈhoʊldɑːn/", "厚当", "辅元连读", "d与on直接辅元连读", "Hold on a second, I'm coming.", "/ˈhoʊldɑːn ə ˈsekənd aɪm ˈkʌmɪŋ/", "稍等一下，我这就来。"],
+      ["hang on", "/ˈhæŋɑːn/", "杭昂", "辅元连读", "后鼻音ng滑向on", "Hang on, let me grab my keys.", "/ˈhæŋɑːn ˈlemi ɡræb maɪ kiːz/", "等一下，我拿一下钥匙。"],
+      ["come in", "/ˈkʌmɪn/", "卡民", "辅元连读", "m与in直接连读", "The door is open, come in!", "/ðə dɔːr ɪz ˈoʊpən ˈkʌmɪn/", "门开着呢，进来吧！"],
+      ["wake up", "/ˈweɪkʌp/", "威卡", "辅元连读", "k与up直接连读", "What time did you wake up?", "/wʌt taɪm ˈdɪdʒu ˈweɪkʌp/", "你几点醒的？"],
+      ["stand up", "/ˈstændʌp/", "斯坦达", "辅元连读", "d与up直接连读", "Please stand up and stretch a bit.", "/pliːz ˈstændʌp ən stretʃ ə bɪt/", "请站起来活动一下筋骨。"],
+      ["speak up", "/ˈspiːkʌp/", "斯皮卡", "辅元连读", "k与up直接连读", "Could you speak up a little bit?", "/ˈkʊdʒu ˈspiːkʌp ə ˈlɪdəl bɪt/", "你能说话稍微大声一点吗？"],
+      ["cheer up", "/ˈtʃɪrʌp/", "切拉", "辅元连读", "r与up直接连读", "Cheer up! Tomorrow is a new day.", "/ˈtʃɪrʌp təˈmɑːroʊ ɪz ə nuː deɪ/", "振作起来！明天又是新的一天。"],
+      ["hurry up", "/ˈhɜːriˌjʌp/", "哈瑞亚", "辅元连读", "词尾元音滑向up连贯急促", "Hurry up, or we'll miss the train!", "/ˈhɜːriˌjʌp ɔːr wiːl mɪs ðə treɪn/", "快点，不然我们要赶不上火车了！"],
+      ["give up", "/ˈɡɪvʌp/", "给瓦", "辅元连读", "v与up直接连读", "Never give up on your dreams.", "/ˈnevər ˈɡɪvʌp ɑːn jʊr driːmz/", "永远不要放弃你的梦想。"],
+      ["make up", "/ˈmeɪkʌp/", "梅卡", "辅元连读", "k与up直接连读", "You need to make up your mind.", "/juː niːd tə ˈmeɪkʌp jʊr maɪnd/", "你得下定决心了。"],
+      ["keep it up", "/ˈkiːpɪˌdʌp/", "给皮达", "辅元连读", "p连it，t浊化连up", "You're doing great, keep it up!", "/jʊr ˈduːɪŋ ɡreɪt ˈkiːpɪˌdʌp/", "你做得太棒了，继续保持！"],
+      ["for a while", "/fərəˈwaɪl/", "佛拉瓦", "辅元连读", "r与a连读为ra", "Let's sit down and rest for a while.", "/lets ˈsɪdaʊn ən rest fərəˈwaɪl/", "咱们坐下来休息一会儿吧。"],
+      ["in a minute", "/ˌɪnəˈmɪnɪt/", "伊纳米尼", "辅元连读", "n与a连读为na", "I'll be right with you in a minute.", "/aɪl biː raɪt wɪð juː ˌɪnəˈmɪnɪt/", "我一分钟后就来找你。"],
+      ["as a matter of fact", "/æzəˈmædərəvfækt/", "阿扎马德拉夫法克特", "辅元连读", "连续辅元连读，matter的t闪音", "As a matter of fact, I agree.", "/æzəˈmædərəvfækt aɪ əˈɡriː/", "事实上，我同意。"],
+      ["first of all", "/ˌfɜːrstəˈvɔːl/", "弗斯达沃", "辅元连读", "t连of，v连all", "First of all, let's introduce ourselves.", "/ˌfɜːrstəˈvɔːl lets ˌɪntrəˈduːs aʊərˈselvz/", "首先，让我们做个自我介绍。"],
+      ["after all", "/ˌæftəˈrɔːl/", "阿夫特绕", "辅元连读", "r与all直接连读", "He is just a kid, after all.", "/hiː ɪz dʒʌst ə kɪd ˌæftəˈrɔːl/", "毕竟他还只是个孩子嘛。"],
+      ["at all", "/əˈtɔːl/", "阿托", "辅元连读", "t与all直接连读", "I don't mind waiting at all.", "/aɪ doʊnt maɪnd ˈweɪdɪŋ əˈtɔːl/", "我一点也不介意等一会儿。"],
+      ["on and on", "/ˌɑːnəˈnɑːn/", "昂那囊", "辅元连读", "and弱读为ən，连续n连读", "He talked on and on for hours.", "/hiː tɔːkt ˌɑːnəˈnɑːn fər ˈaʊərz/", "他喋喋不休地讲了好几个小时。"],
+      ["once in a while", "/ˌwʌnsɪnəˈwaɪl/", "万西纳瓦", "辅元连读", "s连in，n连a", "We eat out once in a while.", "/wiː iːt aʊt ˌwʌnsɪnəˈwaɪl/", "我们偶尔会出去吃饭。"],
+      ["right away", "/ˈraɪdəˌweɪ/", "莱达威", "辅元连读", "t浊化为轻d与away连读", "I'll send the email right away.", "/aɪl send ði ˈiːmeɪl ˈraɪdəˌweɪ/", "我马上把邮件发出去。"],
+
+      // ==================== 5. T/D闪音与吞音 (30条) ====================
+      ["get it", "/ˈɡedɪt/", "给迪特", "T/D闪音与吞音", "t夹在元音间变闪音轻d", "Oh, now I finally get it!", "/oʊ naʊ aɪ ˈfaɪnəli ˈɡedɪt/", "哦，我现在终于明白了！"],
+      ["got it", "/ˈɡɑːdɪt/", "嘎迪特", "T/D闪音与吞音", "t变闪音轻d连it", "Got it, thanks for letting me know.", "/ˈɡɑːdɪt θæŋks fər ˈledɪŋ miː noʊ/", "收到，谢谢你告诉我。"],
+      ["put it", "/ˈpʊdɪt/", "普迪特", "T/D闪音与吞音", "t变闪音轻d连it", "Where did you put it?", "/wer ˈdɪdʒu ˈpʊdɪt/", "你把它放哪儿了？"],
+      ["cut it out", "/ˈkʌdɪˌdaʊt/", "卡迪道", "T/D闪音与吞音", "两个t均变闪音轻d连读", "Hey, cut it out! That's annoying.", "/heɪ ˈkʌdɪˌdaʊt ðæts əˈnɔɪɪŋ/", "嘿，别闹了！真烦人。"],
+      ["wait a minute", "/ˈweɪdəˌmɪnɪt/", "威达米尼", "T/D闪音与吞音", "wait尾音t变闪音连a", "Wait a minute, I forgot my wallet.", "/ˈweɪdəˌmɪnɪt aɪ fərˈɡɑːt maɪ ˈwɑːlɪt/", "等一下，我忘带钱包了。"],
+      ["what a pity", "/ˈwʌdəˈpɪdi/", "哇达皮迪", "T/D闪音与吞音", "what与pity中的t均变闪音轻d", "What a pity you couldn't come.", "/ˈwʌdəˈpɪdi juː ˈkʊdənt kʌm/", "你没能来真是太可惜了。"],
+      ["better", "/ˈbedər/", "百德", "T/D闪音与吞音", "美音双t在元音间变闪音轻d", "I feel much better today.", "/aɪ fiːl mʌtʃ ˈbedər təˈdeɪ/", "我今天感觉好多了。"],
+      ["water", "/ˈwɔːdər/", "哇德", "T/D闪音与吞音", "美音t在元音间变闪音轻d", "Can I have some cold water?", "/kən aɪ hæv səm koʊld ˈwɔːdər/", "能给我来点冷水吗？"],
+      ["matter", "/ˈmædər/", "马德", "T/D闪音与吞音", "美音双t变闪音轻d", "What's the matter with you?", "/wʌts ðə ˈmædər wɪð juː/", "你怎么了？"],
+      ["later", "/ˈleɪdər/", "莱德", "T/D闪音与吞音", "美音t在元音间变闪音轻d", "Catch you later, have fun!", "/kætʃ juː ˈleɪdər hæv fʌn/", "回头见，玩得开心！"],
+      ["little", "/ˈlɪdəl/", "里德", "T/D闪音与吞音", "美音双t变闪音轻d", "Just a little bit more, please.", "/dʒʌst ə ˈlɪdəl bɪt mɔːr pliːz/", "请再多来一点点。"],
+      ["bottle", "/ˈbɑːdəl/", "巴德", "T/D闪音与吞音", "美音双t变闪音轻d", "Grab a bottle of water for me.", "/ɡræb ə ˈbɑːdəl əv ˈwɔːdər fər miː/", "帮我拿一瓶水。"],
+      ["city", "/ˈsɪdi/", "西迪", "T/D闪音与吞音", "美音t在元音间变闪音轻d", "I love living in a big city.", "/aɪ lʌv ˈlɪvɪŋ ɪn ə bɪɡ ˈsɪdi/", "我喜欢住在大城市里。"],
+      ["party", "/ˈpɑːrdi/", "帕迪", "T/D闪音与吞音", "r后t在元音间变闪音轻d", "Are you going to the party tonight?", "/ɑːr juː ˈɡoʊɪŋ tə ðə ˈpɑːrdi təˈnaɪt/", "你今晚要去参加派对吗？"],
+      ["pretty", "/ˈprɪdi/", "普瑞迪", "T/D闪音与吞音", "美音双t变闪音轻d", "That sounds pretty good to me.", "/ðæt saʊndz ˈprɪdi ɡʊd tə miː/", "这听起来对我来说挺不错的。"],
+      ["start it", "/ˈstɑːrdɪt/", "斯塔迪特", "T/D闪音与吞音", "t夹在r和元音间变闪音轻d", "Let's start it right away.", "/lets ˈstɑːrdɪt ˈraɪdəˌweɪ/", "咱们马上开始吧。"],
+      ["what time", "/ˈwʌ(t)taɪm/", "哇(停)太姆", "T/D闪音与吞音", "前t遇后t失去爆破，停顿一拍", "What time does the movie start?", "/ˈwʌtaɪm dʌz ðə ˈmuːvi stɑːrt/", "电影几点开始？"],
+      ["good day", "/ɡʊ(d)ˈdeɪ/", "古(停)戴", "T/D闪音与吞音", "前d遇后d失去爆破", "Hope you have a good day!", "/hoʊp juː hæv ə ɡʊˈdeɪ/", "祝你今天愉快！"],
+      ["good morning", "/ɡʊ(d)ˈmɔːrnɪŋ/", "古莫宁", "T/D闪音与吞音", "good尾音d遇m吞音不爆破", "Good morning! Did you sleep well?", "/ɡʊˈmɔːrnɪŋ ˈdɪdʒu sliːp wel/", "早上好！你睡得好吗？"],
+      ["sit down", "/ˈsɪ(t)daʊn/", "西当", "T/D闪音与吞音", "sit尾音t遇d失去爆破", "Please sit down and relax.", "/pliːz ˈsɪdaʊn ən rɪˈlæks/", "请坐下来放松一下。"],
+      ["next time", "/ˈneks(t)taɪm/", "耐克斯泰姆", "T/D闪音与吞音", "next尾音t遇同音t省略", "I'll pay for dinner next time.", "/aɪl peɪ fər ˈdɪnər ˈnekstaɪm/", "下次晚饭我来请客。"],
+      ["last night", "/ˈlæs(t)naɪt/", "拉斯奶", "T/D闪音与吞音", "last尾音t遇n吞音不爆破", "Did you watch the game last night?", "/ˈdɪdʒu wɑːtʃ ðə ɡeɪm ˈlæsnaɪt/", "你昨晚看比赛了吗？"],
+      ["right now", "/ˈraɪ(t)naʊ/", "莱闹", "T/D闪音与吞音", "right尾音t遇n吞音不爆破", "I'm a bit busy right now.", "/aɪm ə bɪt ˈbɪzi ˈraɪnaʊ/", "我现在有点忙。"],
+      ["big deal", "/ˈbɪ(ɡ)diːl/", "比(停)迪欧", "T/D闪音与吞音", "g遇d失去爆破，只摆口型", "Don't worry, it's no big deal.", "/doʊnt ˈwɜːri ɪts noʊ ˈbɪɡdiːl/", "别担心，这没什么大不了的。"],
+      ["black coffee", "/ˌblæ(k)ˈkɔːfi/", "布莱(停)考菲", "T/D闪音与吞音", "前k遇后k合并停顿不爆破", "I'll have a cup of black coffee.", "/aɪl hæv ə ˈkʌpə ˌblæˈkɔːfi/", "我要一杯黑咖啡。"],
+      ["red dress", "/ˌre(d)ˈdres/", "瑞(停)德莱斯", "T/D闪音与吞音", "前d遇后d合并停顿不爆破", "She looks great in that red dress.", "/ʃiː lʊks ɡreɪt ɪn ðæt ˌreˈdres/", "她穿那条红裙子真好看。"],
+      ["stop talking", "/ˌstɑː(p)ˈtɔːkɪŋ/", "斯塔(停)托金", "T/D闪音与吞音", "p遇t失去爆破，憋气停顿", "Please stop talking during the film.", "/pliːz ˌstɑːpˈtɔːkɪŋ ˈdʊrɪŋ ðə fɪlm/", "看电影时请别说话。"],
+      ["help me", "/ˈhel(p)mi/", "海尔(停)米", "T/D闪音与吞音", "p遇m失去爆破，轻憋不停", "Can you help me lift this box?", "/kən juː ˈhelpmi lɪft ðɪs bɑːks/", "你能帮我抬一下这个箱子吗？"],
+      ["asked me", "/ˈæs(k)tmi/", "阿斯米", "T/D闪音与吞音", "kt夹在s和m间大幅吞音", "He asked me for directions.", "/hiː ˈæsmi fər dəˈrekʃənz/", "他向我问了路。"],
+      ["just now", "/ˈdʒʌs(t)naʊ/", "加斯闹", "T/D闪音与吞音", "t夹在s和n间吞音省略", "I saw her leave just now.", "/aɪ sɔː ər liːv ˈdʒʌsnaʊ/", "我刚才还看见她离开了。"],
+
+      // ==================== 6. 元元滑音连读 (25条) ====================
+      ["go on", "/ɡoʊˈwɑːn/", "勾汪", "元元滑音连读", "圆唇元音o后加滑音/w/连on", "Please go on, I'm listening.", "/pliːz ɡoʊˈwɑːn aɪm ˈlɪsənɪŋ/", "请继续说，我在听呢。"],
+      ["go out", "/ɡoʊˈwaʊt/", "勾奥", "元元滑音连读", "元音o后加滑音/w/连out", "Do you want to go out tonight?", "/dʒəˈwɑːnə ɡoʊˈwaʊt təˈnaɪt/", "你今晚想出去玩吗？"],
+      ["go away", "/ɡoʊwəˈweɪ/", "勾阿威", "元元滑音连读", "元音o后加滑音/w/连away", "I hope this headache will go away.", "/aɪ hoʊp ðɪs ˈhedeɪk wɪl ɡoʊwəˈweɪ/", "真希望这头痛快点消失。"],
+      ["do it", "/ˈduːwɪt/", "杜维特", "元元滑音连读", "圆唇元音u后加滑音/w/连it", "Just do it, you'll be fine!", "/dʒʌst ˈduːwɪt juːl biː faɪn/", "尽管去做吧，你会没事的！"],
+      ["do I", "/ˈduːwaɪ/", "杜外", "元元滑音连读", "元音u后加滑音/w/连I", "How do I get to the station?", "/haʊ ˈduːwaɪ ɡet tə ðə ˈsteɪʃən/", "请问去车站怎么走？"],
+      ["who is", "/ˈhuːwɪz/", "胡维兹", "元元滑音连读", "元音u后加滑音/w/连is", "Who is knocking at the door?", "/ˈhuːwɪz ˈnɑːkɪŋ æt ðə dɔːr/", "是谁在敲门？"],
+      ["you are", "/juːˈwɑːr/", "优瓦", "元元滑音连读", "元音u后加滑音/w/连are", "You are doing a fantastic job!", "/juːˈwɑːr ˈduːɪŋ ə fænˈtæstɪk dʒɑːb/", "你干得太出色了！"],
+      ["you always", "/juːˈwɔːlweɪz/", "优沃威兹", "元元滑音连读", "元音u后加滑音/w/连always", "You always know how to cheer me up.", "/juːˈwɔːlweɪz noʊ haʊ tə tʃɪr miː ʌp/", "你总知道怎么让我开心起来。"],
+      ["too old", "/tuːˈwoʊld/", "图沃德", "元元滑音连读", "元音u后加滑音/w/连old", "You're never too old to learn.", "/jʊr ˈnevər tuːˈwoʊld tə lɜːrn/", "活到老，学到老。"],
+      ["too early", "/tuːˈwɜːrli/", "图沃里", "元元滑音连读", "元音u后加滑音/w/连early", "It's way too early to wake up.", "/ɪts weɪ tuːˈwɜːrli tə ˈweɪkʌp/", "现在起床也太早了吧。"],
+      ["so easy", "/soʊˈwiːzi/", "搜威兹", "元元滑音连读", "元音o后加滑音/w/连easy", "That test was so easy for him.", "/ðæt test wəz soʊˈwiːzi fər ɪm/", "那场考试对他来说太简单了。"],
+      ["no idea", "/noʊwaɪˈdiːə/", "诺外迪亚", "元元滑音连读", "元音o后加滑音/w/连idea", "I have no idea what happened.", "/aɪ hæv noʊwaɪˈdiːə wʌt ˈhæpənd/", "我完全不知道发生了什么。"],
+      ["blue eyes", "/bluːˈwaɪz/", "布鲁外兹", "元元滑音连读", "元音u后加滑音/w/连eyes", "The baby has bright blue eyes.", "/ðə ˈbeɪbi hæz braɪt bluːˈwaɪz/", "这个宝宝有一双明亮的蓝眼睛。"],
+      ["how about", "/haʊwəˈbaʊt/", "豪瓦包", "元元滑音连读", "双元音aʊ后加滑音/w/连about", "How about grabbing lunch at noon?", "/haʊwəˈbaʊt ˈɡræbɪŋ lʌntʃ æt nuːn/", "中午一起去吃午饭怎么样？"],
+      ["now and then", "/ˈnaʊwənðen/", "闹万怎", "元元滑音连读", "aʊ后加/w/连弱读and", "We still meet up now and then.", "/wiː stɪl miːt ʌp ˈnaʊwənðen/", "我们现在偶尔还是会聚一聚。"],
+      ["see it", "/ˈsiːjɪt/", "西一特", "元元滑音连读", "扁唇元音i后加滑音/j/连it", "Can you see it from over there?", "/kən juː ˈsiːjɪt frəm ˈoʊvər ðer/", "你从那边看得到吗？"],
+      ["see you", "/ˈsiːjuː/", "西优", "元元滑音连读", "展唇元音i后自然滑向you", "See you at the gym tomorrow!", "/ˈsiːjuː æt ðə dʒɪm təˈmɑːroʊ/", "明天健身房见！"],
+      ["be able", "/biːˈjeɪbəl/", "比耶波", "元元滑音连读", "元音i后加滑音/j/连able", "I won't be able to make it.", "/aɪ woʊnt biːˈjeɪbəl tə ˈmeɪkɪt/", "我恐怕去不了了。"],
+      ["be honest", "/biːˈjɑːnɪst/", "比雅尼斯特", "元元滑音连读", "h不发音，i后加滑音/j/连honest", "To be honest, I'm a bit tired.", "/tə biːˈjɑːnɪst aɪm ə bɪt ˈtaɪərd/", "老实说，我有点累了。"],
+      ["he is", "/hiːˈjɪz/", "黑伊兹", "元元滑音连读", "元音i后加滑音/j/连is", "He is one of my closest friends.", "/hiːˈjɪz wʌn əv maɪ ˈkloʊsɪst frendz/", "他是我最要好的朋友之一。"],
+      ["she is", "/ʃiːˈjɪz/", "希伊兹", "元元滑音连读", "元音i后加滑音/j/连is", "She is always so kind to everyone.", "/ʃiːˈjɪz ˈɔːlweɪz soʊ kaɪnd tuː ˈevriwʌn/", "她对每个人都总是那么友善。"],
+      ["we are", "/wiːˈjɑːr/", "威雅尔", "元元滑音连读", "元音i后加滑音/j/连are", "We are almost at the finish line.", "/wiːˈjɑːr ˈɔːlmoʊst æt ðə ˈfɪnɪʃ laɪn/", "我们快要到达终点线了。"],
+      ["three hours", "/θriːˈjaʊərz/", "斯瑞雅尔兹", "元元滑音连读", "h不发音，i后加滑音/j/连hours", "The drive takes about three hours.", "/ðə draɪv teɪks əˈbaʊt θriːˈjaʊərz/", "开车大约需要三个小时。"],
+      ["the end", "/ðiːˈjend/", "迪延", "元元滑音连读", "the读ðiː，加滑音/j/连end", "Wait until the end of the movie.", "/weɪt ənˈtɪl ðiːˈjend əv ðə ˈmuːvi/", "等到电影结束再走吧。"],
+      ["the other", "/ðiːˈjʌðər/", "迪亚泽", "元元滑音连读", "the读ðiː，加滑音/j/连other", "I saw him the other day.", "/aɪ sɔː ɪm ðiːˈjʌðər deɪ/", "我前几天还见过他呢。"]
+    ];
+
+    const PHRASES_DB = RAW_PHRASES.map((row, idx) => ({
+      id: idx + 1,
+      phrase: row[0],
+      ipa: row[1],
+      cn: row[2],
+      category: row[3],
+      rule: row[4],
+      example: row[5],
+      exampleIpa: row[6],
+      exampleCn: row[7]
+    }));
+
+    /*************************************************************************
+     * 3. 艾宾浩斯 8 阶段配置与状态持久化
+     *************************************************************************/
+    const EBBINGHAUS_STAGES = [
+      { stage: 1, label: '5分', ms: 5 * 60 * 1000 },
+      { stage: 2, label: '30分', ms: 30 * 60 * 1000 },
+      { stage: 3, label: '12时', ms: 12 * 60 * 60 * 1000 },
+      { stage: 4, label: '1天', ms: 24 * 60 * 60 * 1000 },
+      { stage: 5, label: '2天', ms: 2 * 24 * 60 * 60 * 1000 },
+      { stage: 6, label: '4天', ms: 4 * 24 * 60 * 60 * 1000 },
+      { stage: 7, label: '7天', ms: 7 * 24 * 60 * 60 * 1000 },
+      { stage: 8, label: '15天', ms: 15 * 24 * 60 * 60 * 1000 }
+    ];
+
+    const STORAGE_KEY = 'english_linking_ebbinghaus_v3';
+
+    let appState = {
+      batchSize: 20,
+      defaultSpeed: 0.8,
+      showIpa: true,
+      selectedVoiceURI: '',
+      todayLearnedDate: '',
+      todayLearnedCount: 0,
+      progress: {}
+    };
+
+    let currentTab = 'home';
+    let homeGuideExpanded = false;
+    let learnSession = { active: false, queue: [], index: 0, completedCount: 0 };
+    let reviewSession = { active: false, queue: [], index: 0, revealed: false, isEarlyReview: false, completedCount: 0 };
+    let libraryFilter = { search: '', category: '全部', status: '全部' };
+    let countdownTimer = null;
+    let availableVoices = [];
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) appState = { ...appState, ...JSON.parse(saved) };
+      } catch (e) {}
+      if (appState.todayLearnedDate !== getTodayStr()) {
+        appState.todayLearnedDate = getTodayStr();
+        appState.todayLearnedCount = 0;
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+      updateBadges();
+      updateTopIpaBtnUI();
+    }
+
+    /*************************************************************************
+     * 4. Web Speech API 语音播报引擎
+     *************************************************************************/
+    function initVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const load = () => {
+        const voices = window.speechSynthesis.getVoices();
+        availableVoices = voices.filter(v => v.lang.toLowerCase().startsWith('en'));
+        availableVoices.sort((a, b) => (a.lang.toLowerCase().includes('en-us') ? 0 : 1) - (b.lang.toLowerCase().includes('en-us') ? 0 : 1));
+        populateVoiceSelect();
+      };
+      load();
+      window.speechSynthesis.onvoiceschanged = load;
+    }
+
+    function populateVoiceSelect() {
+      const select = document.getElementById('voiceSelect');
+      if (!select) return;
+      select.innerHTML = '<option value="">自动选择最佳美式英语 (en-US)</option>';
+      availableVoices.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name} (${v.lang})`;
+        if (v.voiceURI === appState.selectedVoiceURI) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function getPreferredVoice() {
+      if (appState.selectedVoiceURI) {
+        const found = availableVoices.find(v => v.voiceURI === appState.selectedVoiceURI);
+        if (found) return found;
+      }
+      const preferred = ['Samantha', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Alex'];
+      for (const name of preferred) {
+        const v = availableVoices.find(voice => voice.name.includes(name));
+        if (v) return v;
+      }
+      return availableVoices.find(v => v.lang === 'en-US') || availableVoices[0] || null;
+    }
+
+    function speakText(text, rate = null, triggerEl = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast('当前浏览器不支持语音播报');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      document.querySelectorAll('.playing').forEach(el => el.classList.remove('playing'));
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      const voice = getPreferredVoice();
+      if (voice) utterance.voice = voice;
+      utterance.lang = voice ? voice.lang : 'en-US';
+      utterance.rate = rate !== null ? rate : appState.defaultSpeed;
+      utterance.pitch = 1.0;
+
+      if (triggerEl) {
+        triggerEl.classList.add('playing');
+        utterance.onend = () => triggerEl.classList.remove('playing');
+        utterance.onerror = () => triggerEl.classList.remove('playing');
+      }
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakPhraseById(id, rate = null, triggerEl = null) {
+      const item = PHRASES_DB.find(p => p.id === id);
+      if (item) speakText(item.phrase, rate, triggerEl);
+    }
+
+    function speakExampleById(id, rate = null, triggerEl = null) {
+      const item = PHRASES_DB.find(p => p.id === id);
+      if (item) speakText(item.example, rate, triggerEl);
+    }
+
+    /*************************************************************************
+     * 5. 统计与工具函数
+     *************************************************************************/
+    function getStats() {
+      const now = Date.now();
+      let mastered = 0, reviewing = 0, due = 0, unlearned = 0;
+      const stageCounts = [0, 0, 0, 0, 0, 0, 0, 0];
+
+      PHRASES_DB.forEach(item => {
+        const p = appState.progress[item.id];
+        if (!p) unlearned++;
+        else if (p.status === 'mastered') mastered++;
+        else {
+          reviewing++;
+          if (p.stage >= 1 && p.stage <= 8) stageCounts[p.stage - 1]++;
+          if (p.nextReviewTime <= now) due++;
+        }
+      });
+
+      return { total: PHRASES_DB.length, learned: mastered + reviewing, mastered, reviewing, due, unlearned, stageCounts };
+    }
+
+    function getDueItems() {
+      const now = Date.now();
+      return PHRASES_DB.filter(item => {
+        const p = appState.progress[item.id];
+        return p && p.status === 'reviewing' && p.nextReviewTime <= now;
+      }).sort((a, b) => appState.progress[a.id].nextReviewTime - appState.progress[b.id].nextReviewTime);
+    }
+
+    function getNextReviewTimestamp() {
+      let minTime = Infinity;
+      PHRASES_DB.forEach(item => {
+        const p = appState.progress[item.id];
+        if (p && p.status === 'reviewing' && p.nextReviewTime < minTime) minTime = p.nextReviewTime;
+      });
+      return minTime === Infinity ? null : minTime;
+    }
+
+    function formatCountdown(ms) {
+      if (ms <= 0) return '即将到期';
+      const totalSec = Math.floor(ms / 1000);
+      const d = Math.floor(totalSec / 86400);
+      const h = Math.floor((totalSec % 86400) / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      if (d > 0) return `${d}天 ${h}小时 ${m}分`;
+      if (h > 0) return `${h}小时 ${m}分 ${s}秒`;
+      if (m > 0) return `${m}分 ${s}秒`;
+      return `${s}秒`;
+    }
+
+    function highlightPhrase(example, phrase) {
+      const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return example.replace(new RegExp(`(${escaped})`, 'gi'), '<span class="hl-phrase">$1</span>');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    function updateBadges() {
+      const stats = getStats();
+      const badge = document.getElementById('navReviewBadge');
+      if (badge) {
+        if (stats.due > 0) {
+          badge.textContent = stats.due > 99 ? '99+' : stats.due;
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      }
+    }
+
+    function updateTopIpaBtnUI() {
+      const btn = document.getElementById('btnToggleIpaTop');
+      if (btn) {
+        btn.textContent = appState.showIpa ? '音标 开' : '音标 关';
+        btn.className = `ipa-toggle-btn ${appState.showIpa ? 'on' : 'off'}`;
+      }
+      const sw = document.getElementById('settingsIpaSwitch');
+      if (sw) sw.className = `switch-btn ${appState.showIpa ? 'on' : ''}`;
+    }
+
+    function toggleShowIpa() {
+      appState.showIpa = !appState.showIpa;
+      saveState();
+      showToast(appState.showIpa ? '已开启例句美式音标' : '已隐藏例句美式音标');
+      if (currentTab === 'learn') renderLearnView();
+      else if (currentTab === 'review') renderReviewView();
+      else if (currentTab === 'library') renderLibraryView();
+    }
+
+    function renderSpeedPills() {
+      return `
+        <div class="speed-pills">
+          ${[0.65, 0.8, 1.0].map(v => `
+            <button class="speed-pill ${appState.defaultSpeed === v ? 'active' : ''}" onclick="setDefaultSpeed(${v}, true)">${v}x</button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderGuideCardHTML(g) {
+      return `
+        <div class="guide-item">
+          <div class="guide-item-head">
+            <div class="guide-item-title">${g.name}</div>
+            <span class="guide-count-tag">${g.count}条</span>
+          </div>
+          <div class="guide-meaning">${g.meaning}</div>
+          <div class="guide-tip">💡 ${g.tip}</div>
+          <div class="guide-examples">
+            ${g.examples.map(ex => `
+              <button class="guide-ex-btn" onclick="speakText('${ex.text.replace(/'/g, "\\'")}', appState.defaultSpeed)">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                <span>${ex.label}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 6. 导航切换
+     *************************************************************************/
+    function switchTab(tab) {
+      clearInterval(countdownTimer);
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      currentTab = tab;
+
+      ['home', 'learn', 'review', 'library'].forEach(t => {
+        const btn = document.getElementById(`nav-${t}`);
+        if (btn) btn.classList.toggle('active', t === tab);
+      });
+
+      if (tab === 'home') renderHome();
+      else if (tab === 'learn') renderLearnView();
+      else if (tab === 'review') renderReviewView();
+      else if (tab === 'library') renderLibraryView();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /*************************************************************************
+     * 7. 视图一：首页仪表盘
+     *************************************************************************/
+    function renderHome() {
+      const stats = getStats();
+      const maxStage = Math.max(...stats.stageCounts, 1);
+      const pct = Math.round((stats.learned / stats.total) * 100);
+
+      document.getElementById('appMain').innerHTML = `
+        <div class="section-stack">
+          <!-- 总进度仪表盘 -->
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">总学习进度</div>
+              <div style="font-size:12px;font-weight:800;color:#07c160;">${stats.learned} / ${stats.total} (${pct}%)</div>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width:${pct}%"></div>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-box">
+                <div class="stat-num">${appState.todayLearnedCount}</div>
+                <div class="stat-label">今日新学</div>
+              </div>
+              <div class="stat-box indigo">
+                <div class="stat-num">${stats.reviewing}</div>
+                <div class="stat-label">曲线中</div>
+              </div>
+              <div class="stat-box orange">
+                <div class="stat-num">${stats.due}</div>
+                <div class="stat-label">待复习</div>
+              </div>
+              <div class="stat-box green">
+                <div class="stat-num">${stats.mastered}</div>
+                <div class="stat-label">已掌握</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 对称双核心入口：新学习 & 记忆曲线复习 -->
+          <section class="action-grid">
+            <button class="action-card learn-card" onclick="startNewLearning()">
+              <div>
+                <div class="action-card-top">
+                  <div class="action-card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                    </svg>
+                  </div>
+                </div>
+                <div class="action-card-title">新学习</div>
+                <div class="action-card-desc">
+                  ${stats.unlearned > 0 ? `剩余 ${stats.unlearned} 条未学，本轮抽取 ${Math.min(appState.batchSize, stats.unlearned)} 条` : '180条连读已全部学完！'}
+                </div>
+              </div>
+              <div class="action-card-cta">一键开始 →</div>
+            </button>
+
+            <button class="action-card review-card" onclick="switchTab('review')">
+              <div>
+                <div class="action-card-top">
+                  <div class="action-card-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="23 4 23 10 17 10"></polyline>
+                      <polyline points="1 20 1 14 7 14"></polyline>
+                      <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                  </div>
+                  ${stats.due > 0 ? `<span class="due-pill">${stats.due} 待复习</span>` : ''}
+                </div>
+                <div class="action-card-title">记忆曲线复习</div>
+                <div class="action-card-desc">
+                  ${stats.due > 0 ? `${stats.due} 条已到复习节点，及时巩固` : (stats.reviewing > 0 ? '暂无到期，可查看倒计时或提前巩固' : '学完新词后自动进入复习队列')}
+                </div>
+              </div>
+              <div class="action-card-cta">进入复习 →</div>
+            </button>
+          </section>
+
+          <!-- 每轮新学数量设置 -->
+          <section class="card">
+            <div class="card-header">
+              <div class="card-title">每轮新学习个数</div>
+              <span class="cat-badge">当前：${appState.batchSize} 个/轮</span>
+            </div>
+            <div class="batch-row">
+              ${[10, 20, 30].map(n => `
+                <button class="batch-btn ${appState.batchSize === n ? 'active' : ''}" onclick="setBatchSize(${n})">${n}个</button>
+              `).join('')}
+              <div class="custom-batch-wrap">
+                <input id="customBatchInput" class="custom-batch-input" type="number" min="1" max="${PHRASES_DB.length}" placeholder="自定义" />
+                <button class="custom-batch-ok" onclick="applyCustomBatch()">确定</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 📖 六大连读法则入门（可折叠展开） -->
+          <section class="card">
+            <button class="guide-toggle-header" onclick="toggleHomeGuide()">
+              <div>
+                <div class="card-title">📖 六大连读法则入门（点击展开看原理）</div>
+                <div class="card-subtitle">搞懂 H省音、同化变音、闪音吞音等核心规律，可点击试听</div>
+              </div>
+              <svg class="guide-chevron ${homeGuideExpanded ? 'open' : ''}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            ${homeGuideExpanded ? `
+              <div class="guide-list">
+                ${CATEGORY_GUIDES.map(g => renderGuideCardHTML(g)).join('')}
+              </div>
+            ` : ''}
+          </section>
+
+          <!-- 艾宾浩斯 8 阶段分布 -->
+          <section class="card">
+            <div class="card-header" style="margin-bottom:4px;">
+              <div>
+                <div class="card-title">艾宾浩斯 8 阶段记忆分布</div>
+                <div class="card-subtitle">通过第 8 阶段（15天）自动晋级为「已掌握」</div>
+              </div>
+            </div>
+            <div class="stage-chart">
+              ${EBBINGHAUS_STAGES.map((s, idx) => {
+                const c = stats.stageCounts[idx];
+                const h = c > 0 ? Math.max(18, Math.round((c / maxStage) * 100)) : 8;
+                return `
+                  <div class="stage-col">
+                    <span class="stage-val ${c > 0 ? 'has-data' : ''}">${c}</span>
+                    <div class="stage-bar ${c > 0 ? 'has-data' : ''}" style="height:${h}%"></div>
+                    <span class="stage-lbl">${s.label}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function toggleHomeGuide() {
+      homeGuideExpanded = !homeGuideExpanded;
+      renderHome();
+    }
+
+    function setBatchSize(num) {
+      appState.batchSize = num;
+      saveState();
+      renderHome();
+      showToast(`已设置每轮新学 ${num} 个连读`);
+    }
+
+    function applyCustomBatch() {
+      const val = parseInt(document.getElementById('customBatchInput').value, 10);
+      if (isNaN(val) || val < 1 || val > PHRASES_DB.length) {
+        showToast(`请输入 1 到 ${PHRASES_DB.length} 之间的数字`);
+        return;
+      }
+      setBatchSize(val);
+    }
+
+    /*************************************************************************
+     * 8. 视图二：新学习模块
+     *************************************************************************/
+    function startNewLearning() {
+      const unlearned = PHRASES_DB.filter(item => !appState.progress[item.id]);
+      if (unlearned.length === 0) {
+        learnSession = { active: false, queue: [], index: 0, completedCount: 0 };
+        switchTab('learn');
+        return;
+      }
+      learnSession = { active: true, queue: unlearned.slice(0, appState.batchSize), index: 0, completedCount: 0 };
+      switchTab('learn');
+    }
+
+    function renderLearnView() {
+      const main = document.getElementById('appMain');
+
+      if (!learnSession.active && learnSession.queue.length === 0) {
+        const unlearned = PHRASES_DB.filter(item => !appState.progress[item.id]);
+        if (unlearned.length === 0) {
+          main.innerHTML = `
+            <div class="card empty-card section-stack">
+              <div class="empty-emoji">🎉</div>
+              <div class="card-title" style="font-size:17px;">全部 180 条连读已学完！</div>
+              <div style="font-size:13px;color:#6b7280;">所有高频连读均已加入艾宾浩斯记忆曲线，快去复习模块巩固吧。</div>
+              <button class="btn-primary" onclick="switchTab('review')">前往记忆曲线复习</button>
+            </div>
+          `;
+          return;
+        }
+        learnSession = { active: true, queue: unlearned.slice(0, appState.batchSize), index: 0, completedCount: 0 };
+      }
+
+      if (learnSession.index >= learnSession.queue.length) {
+        const remaining = PHRASES_DB.filter(item => !appState.progress[item.id]).length;
+        main.innerHTML = `
+          <div class="card empty-card section-stack">
+            <div class="empty-emoji">🏆</div>
+            <div class="card-title" style="font-size:18px;">本轮新学习完成！</div>
+            <div style="font-size:13px;color:#6b7280;">
+              本次共学习 <strong style="color:#07c160;">${learnSession.completedCount}</strong> 个日常连读，已全部加入艾宾浩斯记忆曲线（5分钟后首次复习）。
+            </div>
+            ${remaining > 0 ? `<button class="btn-primary" onclick="startNewLearning()">再来一轮 (${Math.min(appState.batchSize, remaining)}个)</button>` : ''}
+            <button class="btn-secondary" onclick="switchTab('home')">返回首页</button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = learnSession.queue[learnSession.index];
+      const pct = Math.round(((learnSession.index + 1) / learnSession.queue.length) * 100);
+
+      main.innerHTML = `
+        <div class="section-stack">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#6b7280;padding:0 2px;">
+            <span>新学习进度</span>
+            <span style="color:#07c160;">${learnSession.index + 1} / ${learnSession.queue.length}</span>
+          </div>
+          <div class="progress-bar-bg" style="margin-bottom:2px;">
+            <div class="progress-bar-fill" style="width:${pct}%"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="cat-badge">${item.category}</span>
+              ${renderSpeedPills()}
+            </div>
+
+            <div class="phrase-main">
+              <div class="phrase-text">${item.phrase}</div>
+              <div class="phrase-ipa ipa-font">${item.ipa}</div>
+            </div>
+
+            <div class="cn-hint-wrap">
+              <button class="cn-hint-btn" onclick="speakPhraseById(${item.id}, null, this)">
+                <span class="cn-hint-text">${item.cn}</span>
+                <div class="wave-badge">
+                  <div class="sound-wave"><span></span><span></span><span></span></div>
+                </div>
+              </button>
+            </div>
+
+            <div class="rule-box">💡 ${item.rule}</div>
+
+            <div class="example-section">
+              <div class="example-head">
+                <span class="example-label">日常例句</span>
+                <div class="example-btns">
+                  <button class="mini-audio-btn slow" onclick="speakExampleById(${item.id}, 0.65, this)">🐢 慢速 0.65x</button>
+                  <button class="mini-audio-btn normal" onclick="speakExampleById(${item.id}, null, this)">
+                    <div class="sound-wave"><span></span><span></span><span></span></div>
+                    <span>听例句</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="example-card">
+                <div class="example-en">${highlightPhrase(item.example, item.phrase)}</div>
+                ${appState.showIpa ? `<div class="example-ipa ipa-font">${item.exampleIpa}</div>` : ''}
+                <div class="example-cn">${item.exampleCn}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row-2">
+            <button class="btn-secondary" ${learnSession.index === 0 ? 'disabled' : ''} onclick="prevLearnCard()">上一张</button>
+            <button class="btn-primary" onclick="markCurrentLearned()">已掌握，进入复习曲线</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function prevLearnCard() {
+      if (learnSession.index > 0) {
+        learnSession.index--;
+        renderLearnView();
+      }
+    }
+
+    function markCurrentLearned() {
+      const item = learnSession.queue[learnSession.index];
+      const now = Date.now();
+      if (!appState.progress[item.id]) {
+        appState.progress[item.id] = {
+          status: 'reviewing',
+          stage: 1,
+          nextReviewTime: now + EBBINGHAUS_STAGES[0].ms,
+          lastReviewed: now
+        };
+        appState.todayLearnedCount++;
+        learnSession.completedCount++;
+        saveState();
+      }
+      learnSession.index++;
+      renderLearnView();
+    }
+
+    /*************************************************************************
+     * 9. 视图三：艾宾浩斯记忆曲线复习模块
+     *************************************************************************/
+    function renderReviewView() {
+      clearInterval(countdownTimer);
+      const main = document.getElementById('appMain');
+
+      if (reviewSession.active) {
+        if (reviewSession.index >= reviewSession.queue.length) {
+          reviewSession.active = false;
+          main.innerHTML = `
+            <div class="card empty-card section-stack">
+              <div class="empty-emoji">✅</div>
+              <div class="card-title" style="font-size:18px;">本轮复习完成！</div>
+              <div style="font-size:13px;color:#6b7280;">本次共巩固 <strong style="color:#07c160;">${reviewSession.completedCount}</strong> 个连读，艾宾浩斯曲线已更新。</div>
+              <button class="btn-primary" onclick="switchTab('home')">返回首页</button>
+            </div>
+          `;
+          return;
+        }
+        renderActiveReviewCard();
+        return;
+      }
+
+      const dueItems = getDueItems();
+      if (dueItems.length > 0) {
+        reviewSession = { active: true, queue: dueItems, index: 0, revealed: false, isEarlyReview: false, completedCount: 0 };
+        renderActiveReviewCard();
+        return;
+      }
+
+      const stats = getStats();
+      if (stats.reviewing === 0) {
+        main.innerHTML = `
+          <div class="card empty-card section-stack">
+            <div class="empty-emoji">📚</div>
+            <div class="card-title" style="font-size:16px;">复习队列为空</div>
+            <div style="font-size:13px;color:#6b7280;">先去「新学习」模块学一组连读，学完后会自动进入艾宾浩斯复习曲线。</div>
+            <button class="btn-primary" onclick="startNewLearning()">开始新学习</button>
+          </div>
+        `;
+        return;
+      }
+
+      const nextTime = getNextReviewTimestamp();
+      main.innerHTML = `
+        <div class="card empty-card section-stack">
+          <div class="empty-emoji">⏱️</div>
+          <div class="card-title" style="font-size:17px;">当前暂无到期复习</div>
+          <div style="font-size:12px;color:#6b7280;">共有 ${stats.reviewing} 个连读正在记忆曲线跟踪中</div>
+          <div style="background:#f8fafc;border:1px solid #edf0f5;border-radius:14px;padding:16px;">
+            <div style="font-size:11px;color:#9ca3af;font-weight:600;">距离下次到期复习还有</div>
+            <div id="reviewCountdownText" style="font-size:22px;font-weight:800;color:#4f46e5;margin-top:4px;font-family:monospace;">
+              ${formatCountdown(nextTime - Date.now())}
+            </div>
+          </div>
+          <button class="btn-primary" style="background:#f97316;box-shadow:0 4px 12px rgba(249,115,22,0.25);" onclick="startEarlyReview()">
+            提前巩固复习（不等待倒计时）
+          </button>
+          <button class="btn-secondary" onclick="switchTab('home')">返回首页</button>
+        </div>
+      `;
+
+      countdownTimer = setInterval(() => {
+        const diff = nextTime - Date.now();
+        const el = document.getElementById('reviewCountdownText');
+        if (!el) return clearInterval(countdownTimer);
+        if (diff <= 0) {
+          clearInterval(countdownTimer);
+          renderReviewView();
+        } else {
+          el.textContent = formatCountdown(diff);
+        }
+      }, 1000);
+    }
+
+    function startEarlyReview() {
+      const reviewing = PHRASES_DB.filter(item => {
+        const p = appState.progress[item.id];
+        return p && p.status === 'reviewing';
+      }).sort((a, b) => appState.progress[a.id].nextReviewTime - appState.progress[b.id].nextReviewTime);
+
+      reviewSession = { active: true, queue: reviewing.slice(0, 15), index: 0, revealed: false, isEarlyReview: true, completedCount: 0 };
+      renderActiveReviewCard();
+    }
+
+    function renderActiveReviewCard() {
+      const item = reviewSession.queue[reviewSession.index];
+      const prog = appState.progress[item.id];
+      const stage = prog ? prog.stage : 1;
+      const stageInfo = EBBINGHAUS_STAGES[stage - 1];
+      const pct = Math.round(((reviewSession.index + 1) / reviewSession.queue.length) * 100);
+
+      document.getElementById('appMain').innerHTML = `
+        <div class="section-stack">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#6b7280;padding:0 2px;">
+            <span>${reviewSession.isEarlyReview ? '提前巩固复习' : '艾宾浩斯到期复习'}</span>
+            <span style="color:#f97316;">${reviewSession.index + 1} / ${reviewSession.queue.length}</span>
+          </div>
+          <div class="progress-bar-bg" style="margin-bottom:2px;">
+            <div class="progress-bar-fill" style="width:${pct}%;background:linear-gradient(90deg,#f97316,#fb923c);"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="cat-badge orange">第 ${stage}/8 阶段 · 间隔${stageInfo.label}</span>
+              ${renderSpeedPills()}
+            </div>
+
+            <div class="phrase-main">
+              <div class="phrase-text">${item.phrase}</div>
+              <div style="margin-top:12px;">
+                <button class="mini-audio-btn normal" onclick="speakPhraseById(${item.id}, null, this)">
+                  <div class="sound-wave"><span></span><span></span><span></span></div>
+                  <span>听连读发音</span>
+                </button>
+              </div>
+            </div>
+
+            ${!reviewSession.revealed ? `
+              <div style="margin-top:16px;padding-top:16px;border-top:1px solid #edf0f5;text-align:center;">
+                <div style="font-size:12px;color:#9ca3af;margin-bottom:14px;">先在心里试着连读一遍，再点击核对答案</div>
+                <button class="btn-primary" onclick="revealReviewAnswer()">显示答案 / 谐音与例句</button>
+              </div>
+            ` : `
+              <div style="margin-top:14px;padding-top:14px;border-top:1px solid #edf0f5;">
+                <div class="cn-hint-wrap" style="margin-top:0;">
+                  <button class="cn-hint-btn" onclick="speakPhraseById(${item.id}, null, this)">
+                    <span class="cn-hint-text">${item.cn}</span>
+                    <span class="ipa-font" style="font-size:13px;font-weight:700;">${item.ipa}</span>
+                  </button>
+                </div>
+                <div class="rule-box" style="margin-bottom:12px;">💡 ${item.rule}</div>
+
+                <div class="example-head">
+                  <span class="example-label">日常例句</span>
+                  <div class="example-btns">
+                    <button class="mini-audio-btn slow" onclick="speakExampleById(${item.id}, 0.65, this)">🐢 0.65x</button>
+                    <button class="mini-audio-btn normal" onclick="speakExampleById(${item.id}, null, this)">🔊 听例句</button>
+                  </div>
+                </div>
+                <div class="example-card" style="margin-bottom:14px;">
+                  <div class="example-en">${highlightPhrase(item.example, item.phrase)}</div>
+                  ${appState.showIpa ? `<div class="example-ipa ipa-font">${item.exampleIpa}</div>` : ''}
+                  <div class="example-cn">${item.exampleCn}</div>
+                </div>
+
+                <div class="btn-row-3">
+                  <button class="rate-btn forgot" onclick="rateReview('forgot')">
+                    <div class="rate-title">忘了</div>
+                    <div class="rate-sub">重置第1阶段</div>
+                  </button>
+                  <button class="rate-btn fuzzy" onclick="rateReview('fuzzy')">
+                    <div class="rate-title">模糊</div>
+                    <div class="rate-sub">重置第1阶段</div>
+                  </button>
+                  <button class="rate-btn fluent" onclick="rateReview('fluent')">
+                    <div class="rate-title">记住了</div>
+                    <div class="rate-sub">${stage >= 8 ? '标为已掌握' : `进第${stage + 1}阶段`}</div>
+                  </button>
+                </div>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function revealReviewAnswer() {
+      reviewSession.revealed = true;
+      renderActiveReviewCard();
+    }
+
+    function rateReview(rating) {
+      const item = reviewSession.queue[reviewSession.index];
+      const prog = appState.progress[item.id];
+      const now = Date.now();
+
+      if (rating === 'forgot' || rating === 'fuzzy') {
+        appState.progress[item.id] = { status: 'reviewing', stage: 1, nextReviewTime: now + EBBINGHAUS_STAGES[0].ms, lastReviewed: now };
+      } else {
+        const nextStage = (prog ? prog.stage : 1) + 1;
+        if (nextStage > 8) {
+          appState.progress[item.id] = { status: 'mastered', stage: 8, nextReviewTime: Infinity, lastReviewed: now };
+          showToast(`🎉 「${item.phrase}」已彻底掌握！`);
+        } else {
+          appState.progress[item.id] = { status: 'reviewing', stage: nextStage, nextReviewTime: now + EBBINGHAUS_STAGES[nextStage - 1].ms, lastReviewed: now };
+        }
+      }
+
+      saveState();
+      reviewSession.completedCount++;
+      reviewSession.index++;
+      reviewSession.revealed = false;
+      renderReviewView();
+    }
+
+    /*************************************************************************
+     * 10. 视图四：180条连读词库总览（选中分类自动展示原理解析）
+     *************************************************************************/
+    function renderLibraryView() {
+      const filtered = PHRASES_DB.filter(item => {
+        const p = appState.progress[item.id];
+        const status = !p ? '未学' : (p.status === 'mastered' ? '已掌握' : '学习中');
+        if (libraryFilter.category !== '全部' && item.category !== libraryFilter.category) return false;
+        if (libraryFilter.status !== '全部' && status !== libraryFilter.status) return false;
+        if (libraryFilter.search.trim()) {
+          const q = libraryFilter.search.trim().toLowerCase();
+          return item.phrase.toLowerCase().includes(q) ||
+                 item.cn.toLowerCase().includes(q) ||
+                 item.example.toLowerCase().includes(q) ||
+                 item.exampleCn.includes(q);
+        }
+        return true;
+      });
+
+      const activeGuide = CATEGORY_GUIDES.find(g => g.name === libraryFilter.category);
+
+      document.getElementById('appMain').innerHTML = `
+        <div class="section-stack">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" class="search-input" value="${libraryFilter.search}" oninput="updateLibrarySearch(this.value)" placeholder="搜索英文、中文谐音或中文翻译..." />
+          </div>
+
+          <div class="filter-scroll">
+            ${['全部', ...CATEGORY_GUIDES.map(g => g.name)].map(cat => `
+              <button class="filter-chip ${libraryFilter.category === cat ? 'active' : ''}" onclick="updateLibraryCategory('${cat}')">${cat}</button>
+            `).join('')}
+          </div>
+
+          ${activeGuide ? `
+            <div class="card" style="padding:12px;">
+              ${renderGuideCardHTML(activeGuide)}
+            </div>
+          ` : ''}
+
+          <div class="status-row">
+            <div class="status-chips">
+              ${['全部', '未学', '学习中', '已掌握'].map(st => `
+                <button class="status-chip ${libraryFilter.status === st ? 'active' : ''}" onclick="updateLibraryStatus('${st}')">${st}</button>
+              `).join('')}
+            </div>
+            <span style="font-size:11px;font-weight:700;color:#9ca3af;">共 ${filtered.length} 条</span>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            ${filtered.length === 0 ? `
+              <div class="card empty-card" style="font-size:13px;color:#9ca3af;">没有找到匹配的连读词条</div>
+            ` : filtered.map(item => {
+              const p = appState.progress[item.id];
+              let badge = '<span class="status-tag">未学</span>';
+              if (p) {
+                badge = p.status === 'mastered'
+                  ? '<span class="status-tag mastered">已掌握</span>'
+                  : `<span class="status-tag reviewing">阶段 ${p.stage}/8</span>`;
+              }
+              return `
+                <div class="lib-item">
+                  <div class="lib-item-top">
+                    <div>
+                      <div class="lib-phrase-row">
+                        <span class="lib-phrase">${item.phrase}</span>
+                        <span class="ipa-font" style="font-size:12px;color:#4f46e5;font-weight:600;">${item.ipa}</span>
+                        <button class="lib-cn-btn" onclick="speakPhraseById(${item.id}, null, this)">
+                          <span>${item.cn}</span>
+                          <div class="sound-wave"><span></span><span></span><span></span></div>
+                        </button>
+                      </div>
+                      <div style="font-size:11px;color:#9ca3af;margin-top:3px;">${item.category} · ${item.rule}</div>
+                    </div>
+                    ${badge}
+                  </div>
+
+                  <div class="example-card" style="padding:10px;">
+                    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+                      <div class="example-en" style="font-size:13px;">${highlightPhrase(item.example, item.phrase)}</div>
+                      <div style="display:flex;gap:4px;flex-shrink:0;">
+                        <button class="mini-audio-btn slow" style="padding:4px 7px;" onclick="speakExampleById(${item.id}, 0.65, this)" title="慢速 0.65x">🐢</button>
+                        <button class="mini-audio-btn normal" style="padding:4px 7px;" onclick="speakExampleById(${item.id}, null, this)" title="听例句">
+                          <div class="sound-wave"><span></span><span></span><span></span></div>
+                        </button>
+                      </div>
+                    </div>
+                    ${appState.showIpa ? `<div class="example-ipa ipa-font" style="font-size:11px;">${item.exampleIpa}</div>` : ''}
+                    <div class="example-cn" style="font-size:11px;">${item.exampleCn}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateLibrarySearch(val) {
+      libraryFilter.search = val;
+      renderLibraryView();
+      const input = document.querySelector('#appMain .search-input');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function updateLibraryCategory(cat) {
+      libraryFilter.category = cat;
+      renderLibraryView();
+    }
+
+    function updateLibraryStatus(st) {
+      libraryFilter.status = st;
+      renderLibraryView();
+    }
+
+    /*************************************************************************
+     * 11. 设置弹窗交互
+     *************************************************************************/
+    function openSettings() {
+      document.getElementById('settingsModal').classList.remove('hidden');
+      hideResetConfirm();
+      updateSpeedButtonsUI();
+      updateTopIpaBtnUI();
+      populateVoiceSelect();
+    }
+
+    function closeSettings() {
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+
+    function updateSpeedButtonsUI() {
+      const map = { 0.65: 'speedBtn065', 0.8: 'speedBtn080', 1.0: 'speedBtn100' };
+      Object.entries(map).forEach(([v, id]) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.className = `batch-btn ${parseFloat(v) === appState.defaultSpeed ? 'active' : ''}`;
+      });
+    }
+
+    function setDefaultSpeed(speed, refresh = false) {
+      appState.defaultSpeed = speed;
+      saveState();
+      updateSpeedButtonsUI();
+      showToast(`全局语速已设为 ${speed}x`);
+      if (refresh) {
+        if (currentTab === 'learn') renderLearnView();
+        else if (currentTab === 'review') renderReviewView();
+      }
+    }
+
+    function handleVoiceChange(uri) {
+      appState.selectedVoiceURI = uri;
+      saveState();
+      showToast('发音音色已更新');
+    }
+
+    function showResetConfirm() {
+      document.getElementById('settingsMainContent').classList.add('hidden');
+      document.getElementById('settingsResetConfirm').classList.remove('hidden');
+    }
+
+    function hideResetConfirm() {
+      document.getElementById('settingsResetConfirm').classList.add('hidden');
+      document.getElementById('settingsMainContent').classList.remove('hidden');
+    }
+
+    function confirmResetProgress() {
+      appState.progress = {};
+      appState.todayLearnedCount = 0;
+      learnSession = { active: false, queue: [], index: 0, completedCount: 0 };
+      reviewSession = { active: false, queue: [], index: 0, revealed: false, isEarlyReview: false, completedCount: 0 };
+      saveState();
+      closeSettings();
+      switchTab('home');
+      showToast('所有学习进度已重置');
+    }
+
+    /*************************************************************************
+     * 12. 启动初始化
+     *************************************************************************/
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      initVoices();
+      updateBadges();
+      updateTopIpaBtnUI();
+      switchTab('home');
+    });
+  </script>
+</body>
+</html>
