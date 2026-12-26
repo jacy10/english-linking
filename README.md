@@ -2,7 +2,7 @@
 
 一款面向日常英语口语的轻量级连读学习网页应用。纯原生 HTML / CSS / JavaScript 单文件实现，零外部依赖，支持直接部署至 GitHub Pages 或本地离线打开使用。
 
-> **在线访问**：`https://你的用户名.github.io/你的仓库名/`（部署后替换为实际链接）
+> **在线访问**：`https://jacy10.github.io/english-linking/](https://jacy10.github.io/english-linking/`（部署后替换为实际链接）
 
 ---
 
