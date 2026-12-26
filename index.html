@@ -755,6 +755,40 @@
       color: var(--accent-indigo);
     }
 
+    .youglish-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .youglish-btn:active {
+      transform: scale(0.96);
+      background: #fee2e2;
+    }
+
+    .youglish-btn.compact {
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 10px;
+    }
+
+    .youglish-tip {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 6px;
+    }
+
     .example-card {
       background: #f8fafc;
       border: 1px solid var(--border-light);
@@ -1328,6 +1362,9 @@
           <button onclick="speakText('Did he tell you I am going to go?', appState.defaultSpeed)" style="margin-top:8px;font-size:12px;font-weight:700;color:#07c160;">
             🔊 试听当前音色与语速
           </button>
+          <div style="margin-top:8px;font-size:11px;color:#6b7280;background:#f8fafc;padding:8px 10px;border-radius:10px;line-height:1.5;">
+            🎬 提示：点击卡片上的「真人原声」将跳转至 YouGlish，直接收听母语者在真实视频中的美式连读发音。
+          </div>
         </div>
 
         <div style="padding-top:12px;border-top:1px solid #edf0f5;">
@@ -1648,7 +1685,7 @@
 
     let appState = {
       batchSize: 20,
-      defaultSpeed: 0.8,
+      defaultSpeed: 1.0,
       showIpa: true,
       selectedVoiceURI: '',
       todayLearnedDate: '',
@@ -1815,6 +1852,10 @@
     function highlightPhrase(example, phrase) {
       const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       return example.replace(new RegExp(`(${escaped})`, 'gi'), '<span class="hl-phrase">$1</span>');
+    }
+
+    function getYouGlishUrl(phrase) {
+      return `https://youglish.com/pronounce/${encodeURIComponent(phrase)}/english/us`;
     }
 
     function showToast(msg) {
@@ -2156,6 +2197,13 @@
               </button>
             </div>
 
+            <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:12px;">
+              <a class="youglish-btn" href="${getYouGlishUrl(item.phrase)}" target="_blank" rel="noopener noreferrer">
+                <span>🎬 真人原声 (YouGlish 美音)</span>
+              </a>
+              <div class="youglish-tip">机器语音连读偏弱时，点此直听母语者真实视频发音</div>
+            </div>
+
             <div class="rule-box">💡 ${item.rule}</div>
 
             <div class="example-section">
@@ -2343,6 +2391,11 @@
                     <span class="ipa-font" style="font-size:13px;font-weight:700;">${item.ipa}</span>
                   </button>
                 </div>
+                <div style="display:flex;justify-content:center;margin-bottom:10px;">
+                  <a class="youglish-btn" href="${getYouGlishUrl(item.phrase)}" target="_blank" rel="noopener noreferrer">
+                    <span>🎬 真人原声 (YouGlish 美音)</span>
+                  </a>
+                </div>
                 <div class="rule-box" style="margin-bottom:12px;">💡 ${item.rule}</div>
 
                 <div class="example-head">
@@ -2482,6 +2535,9 @@
                           <span>${item.cn}</span>
                           <div class="sound-wave"><span></span><span></span><span></span></div>
                         </button>
+                        <a class="youglish-btn compact" href="${getYouGlishUrl(item.phrase)}" target="_blank" rel="noopener noreferrer" title="在 YouGlish 听美式真人原声">
+                          <span>🎬 真人原声</span>
+                        </a>
                       </div>
                       <div style="font-size:11px;color:#9ca3af;margin-top:3px;">${item.category} · ${item.rule}</div>
                     </div>
